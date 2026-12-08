@@ -253,6 +253,10 @@ Short notes of each development session, newest last. They help a new session pi
   pane; the mod.io page is built by JavaScript and a plain fetch gets only the title) lists **Fully Loaded**.
   Compared with the guide, the app was missing 19 of 44 mutators and 92 of 147 settings; they were added (ADR-049).
   The picker also lists the game's own mutators that the guide does not have (Strike).
+- Before the release, `npm run audit` failed on new advisories in dev tools only (cross-spawn via audit-ci and eslint,
+  minimatch via eslint/typescript-eslint); production deps were clean. `npm audit fix` (no `--force`) moved them to
+  fixed versions, minimatch reached 11 and the old GHSA-g3hv-75wg-m249 allowlist entry was removed.
+- Published on 2026-12-08 as `v0.3.4` on GitHub only (bridge skipped, as in 0.3.0 to 0.3.3).
 
 ## Cautions for future sessions
 
