@@ -675,3 +675,25 @@ one, the older one says so.
 - **Consequence:** profiles of older versions become servers with the same ports; they cannot run at the same time
   until their ports change. A server other than the main one has its own `Saved_N` folder, so lines added by hand to
   the main Game.ini/Engine.ini do not apply to it (the app's game rules do). Bans.json, Mods.txt and the Firewall rule (per program) stay shared by the install.
+
+## ADR-049 · Every mutator and game rule of the official guide, and the game's own mutators
+
+- **Context:** the maintainer asked for a setting that lets any class use any weapon, and then for every missing
+  mutator and setting. The app knew 25 mutators and 56 rules, taken from an older copy of the Server Admin Guide.
+  The current guide (mod.io, read on 2026-12-08 in a browser, since the page is built by JavaScript) lists 44
+  mutators, including **Fully Loaded** ("All weapons, equipment, and explosives in the game are available in the
+  Loadout Menu"), and documents 147 Game.ini settings, most of them per game mode.
+- **Decision:**
+  - The mutator catalog has the 44 of the guide. The new ones that swap the squad layout (the game's
+    `Squads/Mutators/Squad_Shared_*` files: Fully Loaded, LMG/Makarov/Welrod/Desert Eagle only and others) count as
+    changing loadouts, and Poor and ChadTeam666 as changing supply, for the exclusive rule of ADR-045.
+  - The picker also lists mutators found in the installed game's files (`Game/Mutators/BP_Mutator_<Name>` in the
+    server's `.pak` index, `modio.BaseMutators`) that are not in the guide, in a group "From the game, not
+    documented" (today only Strike). Native mutators have no such file but are all in the guide.
+  - The rule catalog gains 92 settings: the missing general ones (supply gain frequency and award, game time limit,
+    overtime, team switching, idle checks, intermissions, voting), the game modes Push, Frontline, Skirmish,
+    Survival, Outpost, Ambush and Defusal, Checkpoint's reinforcement waves, and the options of Headshots Only, Hot
+    Potato and Vampirism. Labels and hints in 5 languages.
+  - Left out on purpose: internal asset paths (`StartingItems`, `*WaveConfigAssetPath`, Hot Potato's grenade
+    classes), the `Activity*` fields and `RestrictedVoiceoversPerGM`, and Arm's Race options, whose section the guide
+    does not give.

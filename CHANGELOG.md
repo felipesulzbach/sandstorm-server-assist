@@ -3,6 +3,23 @@
 All notable changes to Sandstorm Server Assist. Versions follow `MAJOR.MINOR.PATCH`. The GitHub release notes of
 each version come from its section here (`npm run release:publish`).
 
+## [0.3.4] - 2026-12-08
+
+### Changed
+
+- **Maximum supply points without a limit:** in Server › Game rules, the maximum supply points accept `-1`, which the
+  game reads as "no limit" (it is the value the Soldier of Fortune mutator uses).
+
+### Added
+
+- **All 44 mutators of the official guide**, 19 more than before, among them **Fully Loaded** (every weapon,
+  equipment and explosive for any class), First Blood (LMG only), Welrods, No Drops, Tie Breaker, Small Firefight
+  and Tactical Voice Chat. Mutators that exist in the installed game but are not in the guide show in their own
+  group, marked as not documented.
+- **92 more game rules** from the official guide: every setting of Push, Frontline, Skirmish, Survival, Outpost,
+  Ambush and Defusal, the options of the Headshots Only, Hot Potato and Vampirism mutators, and general settings
+  such as supply gain, game time limit, overtime, team switching and voting.
+
 ## [0.3.3] - 2026-11-26
 
 ### Fixed

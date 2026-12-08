@@ -62,7 +62,7 @@ Abre **Servidor**. Las pestañas son:
   Un servidor nuevo empieza con la rotación predeterminada de los mapas del juego, en el modo del mapa inicial;
   **Usar la rotación predeterminada** la vuelve a rellenar cuando quieras. Solo aparecen los mods de la cuenta de
   mod.io del servidor.
-- **Reglas del juego:** bots y dificultad, tiempos, fuego amigo, chat y voz, votaciones y más. Déjalo desactivado
+- **Reglas del juego:** bots y dificultad, tiempos, fuego amigo, chat y voz, votaciones, cada modo de juego y las opciones de algunos mutators. Déjalo desactivado
   para mantener los archivos como están.
   Si el servidor ya define reglas, la pestaña ofrece **Usar las reglas del servidor**.
 - **Administradores:** el SteamID64 de cada administrador (la guía muestra cómo encontrarlo).

@@ -244,6 +244,16 @@ Short notes of each development session, newest last. They help a new session pi
   of that, the start check waits up to 30 s for `port-taken` to clear. Otherwise the error is immediate.
 - Published on 2026-11-26 as `v0.3.3` on GitHub only (bridge skipped, as in 0.3.0 to 0.3.2).
 
+## 2026-12-08 · 0.3.4 (unlimited supply)
+
+- Asked which game setting gives unlimited supply points. There is no such switch: `InitialSupply` sets the start,
+  `MaximumSupply` the cap and `bSupplyGainEnabled` the gain; a server log showed `MaximumSupply = "-1"` with the
+  Soldier of Fortune mutator, the game's own "no limit". The `maximumSupply` rule now accepts -1 (hint in 5 languages).
+- Also in 0.3.4: asked for a way to use any weapon in any class. The current Server Admin Guide (read in the browser
+  pane; the mod.io page is built by JavaScript and a plain fetch gets only the title) lists **Fully Loaded**.
+  Compared with the guide, the app was missing 19 of 44 mutators and 92 of 147 settings; they were added (ADR-049).
+  The picker also lists the game's own mutators that the guide does not have (Strike).
+
 ## Cautions for future sessions
 
 - The maintainer's real server folder has secrets in plain text (`Game.ini`, notes next to the `.bat`) and the mod.io

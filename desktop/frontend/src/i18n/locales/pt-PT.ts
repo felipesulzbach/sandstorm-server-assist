@@ -282,6 +282,9 @@ export const ptPT: Messages = {
     mutatorsMissing: 'Nenhum mod instalado tem este mutator: o servidor não o vai carregar.',
     mutatorsNoMods:
       'Nenhum mutator nos mods instalados. Subscreva um mod de mutator no mod.io e inicie o servidor uma vez para o baixar.',
+    mutatorsUndocumented: 'Do jogo, sem documentação',
+    mutatorsUndocumentedHint:
+      'Está nos ficheiros do jogo, mas não no guia oficial, por isso a aplicação não sabe o que faz. Teste antes.',
     modList: 'Enviar a minha lista de mods ao servidor (-CmdModList)',
     modListHint:
       'Avançado. Normalmente o servidor carrega os mods subscritos pela conta dele no mod.io. Ligue só se quiser definir a lista aqui; versões recentes do jogo podem ignorá-la.',
@@ -1139,6 +1142,29 @@ export const ptPT: Messages = {
     Ultralethal: 'Todos morrem com um tiro.',
     Vampirism: 'Ganha vida igual ao dano que causa aos inimigos.',
     Warlords: 'Começa com 10 pontos de abastecimento.',
+    ArmsRace: 'Cada duas mortes dão uma arma nova. Uma morte com a última arma vence a ronda.',
+    BudgetAntiquing: 'Equipamento normal e explosivos, mas só armas antigas e baratas.',
+    ChadTeam666Night:
+      '100 pontos de abastecimento, inimigos corpo a corpo e especiais, e vampirismo.',
+    DesertEaglesOnly: 'Só pistolas Desert Eagle, mais o equipamento normal e explosivos.',
+    FullyLoaded:
+      'Todas as armas, equipamento e explosivos do jogo ficam disponíveis no equipamento, em qualquer classe.',
+    GrenadeLaunchersOnly: 'Só lança-granadas.',
+    Gunslingers: 'Só revólveres grandes, mais explosivos.',
+    LMGOnly: 'Só metralhadoras ligeiras, mais o equipamento normal e explosivos.',
+    MakarovsOnly: 'As pistolas Makarov são a única opção.',
+    NoDeathCam: 'A câmara de morte fica desligada para todos os jogadores.',
+    NoDrops: 'Não se pode apanhar armas do chão.',
+    NoThirdPerson: 'Sem câmara na terceira pessoa no modo espectador.',
+    OfficialRules: 'Todos os modos de jogo usam as regras padrão.',
+    Poor: 'Começa com poucos pontos de abastecimento.',
+    SmallFirefight:
+      'Firefight para menos jogadores: menos rondas, tempo mais curto e capturas mais rápidas.',
+    TacticalVoiceChat:
+      'Os mortos podem falar com os vivos; o inimigo não ouve o chat de proximidade.',
+    TieBreaker: 'No Firefight, prolongamento e ronda repetida em caso de empate.',
+    Welrods: 'Todos os jogadores usam a pistola de ferrolho Welrod.',
+    WelrodsOnly: 'Só pistolas de ferrolho Welrod, mais o equipamento normal e explosivos.',
   },
   rules: {
     search: 'Pesquisar regras do jogo',
@@ -1164,6 +1190,14 @@ export const ptPT: Messages = {
       supply: 'Pontos de abastecimento',
       votes: 'Votação para expulsar',
       network: 'Desempenho (Engine.ini)',
+      push: 'Push',
+      frontline: 'Frontline',
+      skirmish: 'Skirmish',
+      survival: 'Survival (coop)',
+      outpost: 'Outpost (coop)',
+      ambush: 'Ambush',
+      defusal: 'Defusal',
+      mutators: 'Opções dos mutators',
     },
     items: {
       aiDifficulty: {
@@ -1372,7 +1406,7 @@ export const ptPT: Messages = {
       },
       maximumSupply: {
         label: 'Máximo de pontos de abastecimento',
-        hint: 'Limite que se pode ganhar',
+        hint: 'Limite que se pode ganhar; -1 = sem limite',
       },
       supplyGain: {
         label: 'Ganhar abastecimento na ronda',
@@ -1405,6 +1439,374 @@ export const ptPT: Messages = {
       maxInternetClientRate: {
         label: 'Taxa máxima por cliente (internet)',
         hint: 'Bytes por segundo por jogador',
+      },
+      radioLocal: {
+        label: 'Rádio também na voz local',
+        hint: 'O chat de rádio também se ouve por perto',
+      },
+      restrictedAreaBoth: {
+        label: 'Áreas restritas para as duas equipas',
+        hint: 'Mostrar as áreas restritas às duas equipas',
+      },
+      startIntermission: {
+        label: 'Espera por jogadores no início (s)',
+        hint: 'Tempo extra para jogadores antes do jogo',
+      },
+      winTime: {
+        label: 'Pausa depois da ronda (s)',
+        hint: 'Antes do ecrã de resultados da ronda',
+      },
+      postGameTime: {
+        label: 'Tempo depois do jogo (s)',
+        hint: 'Entre a última ronda e o fim do jogo',
+      },
+      idleCheck: {
+        label: 'Verificar inativos a cada (s)',
+        hint: 'Frequência da verificação de inativos',
+      },
+      thirdPersonSpectate: {
+        label: 'Espectador na terceira pessoa',
+        hint: 'Espectadores podem usar a câmara na terceira pessoa',
+      },
+      gameTimeLimit: {
+        label: 'Limite de tempo do jogo (s)',
+        hint: 'Duração máxima de um jogo; -1 = desligado',
+      },
+      overTime: {
+        label: 'Prolongamento (s)',
+        hint: 'Quando um objetivo é disputado no fim',
+      },
+      autoAssignTeams: {
+        label: 'Atribuir equipa ao entrar',
+        hint: 'Os jogadores recebem equipa ao entrar',
+      },
+      teamSwitchTime: {
+        label: 'Tempo entre trocas de equipa (s)',
+        hint: 'Tempo mínimo antes de trocar de novo',
+      },
+      switchTeamsEvery: {
+        label: 'Trocar equipas a cada N rondas',
+        hint: '0 = nunca, 1 = todas, 2 = uma sim, uma não',
+      },
+      supplyInstant: {
+        label: 'Dar abastecimento na hora',
+        hint: 'Os pontos ganhos chegam logo',
+      },
+      supplyGainFrequency: {
+        label: 'Pontuação por ponto de abastecimento',
+        hint: 'Pontuação para ganhar um ponto',
+      },
+      soloWaves: {
+        label: 'Vagas de reforço',
+        hint: 'Usa o sistema de vagas do jogo local',
+      },
+      voteTargetEnemies: {
+        label: 'Votar contra inimigos',
+        hint: 'Permitir votar para expulsar um inimigo',
+      },
+      voteRequiresMinimum: {
+        label: 'Mínimo de jogadores para votar',
+        hint: 'Um mínimo tem de participar antes de começar',
+      },
+      voteIdleBan: {
+        label: 'Banimento de inativos (s)',
+        hint: '-1 = só expulsar',
+      },
+      voteMinRatio: {
+        label: 'Parte mínima da equipa para começar',
+        hint: 'Parte da equipa necessária para votar',
+      },
+      voteYesMargin: {
+        label: 'Votos sim a mais que não',
+        hint: 'Quantos sim a mais que não para passar',
+      },
+      voteTimeout: {
+        label: 'Tempo entre votações (s)',
+        hint: 'Antes de se poder votar de novo',
+      },
+      pushRoundExtension: {
+        label: 'Tempo extra por captura (s)',
+        hint: 'Tempo somado à ronda a cada captura',
+      },
+      pushAttackerWaves: {
+        label: 'Vagas dos atacantes por objetivo',
+        hint: 'Vagas de reforço dos atacantes',
+      },
+      pushAttackerDpr: {
+        label: 'Vaga atacante: parte morta',
+        hint: 'Parte dos atacantes mortos para chamar vaga',
+      },
+      pushAttackerTimer: {
+        label: 'Tempo da vaga atacante (s)',
+        hint: 'Tempo da vaga dos atacantes',
+      },
+      pushDefenderWaves: {
+        label: 'Vagas dos defensores por objetivo',
+        hint: 'Vagas de reforço dos defensores',
+      },
+      pushDefenderDpr: {
+        label: 'Vaga defensora: parte morta',
+        hint: 'Parte dos defensores mortos para chamar vaga',
+      },
+      pushDefenderTimer: {
+        label: 'Tempo da vaga defensora (s)',
+        hint: 'Tempo da vaga dos defensores',
+      },
+      pushLastStand: {
+        label: 'Atraso da última defesa (s)',
+        hint: 'Antes de fechar o último ponto de entrada',
+      },
+      pushAdvanceSpawns: {
+        label: 'Avanço da entrada atacante (s)',
+        hint: 'Atraso para avançar a entrada dos atacantes',
+      },
+      frontlineWaves: {
+        label: 'Vagas iniciais',
+        hint: 'Vagas com que cada equipa começa',
+      },
+      frontlineBonusWaves: {
+        label: 'Vagas por captura',
+        hint: 'Vagas ganhas ao capturar',
+      },
+      frontlineRegress: {
+        label: 'Tempo para recuar (s)',
+        hint: 'Tempo para recuar depois de perder um ponto',
+      },
+      skirmishWaves: {
+        label: 'Vagas iniciais',
+        hint: 'Vagas de reforço de cada equipa',
+      },
+      skirmishBonusWaves: {
+        label: 'Vagas bónus por captura',
+        hint: 'Enquanto o depósito da equipa está intacto',
+      },
+      survivalRoundExtension: {
+        label: 'Tempo extra por captura (s)',
+        hint: 'Tempo somado depois de cada captura',
+      },
+      survivalNumWaves: {
+        label: 'Capturas para vencer',
+        hint: 'Inclui a extração; alguns valores estragam mapas',
+      },
+      survivalExtraction: {
+        label: 'Extração no fim',
+        hint: 'Extração com o contra-ataque final',
+      },
+      survivalExtractionHold: {
+        label: 'Tempo a segurar a extração (s)',
+        hint: 'Quanto tempo segurar a extração',
+      },
+      survivalExtractionSpawnStop: {
+        label: 'Parar inimigos antes do fim (s)',
+        hint: 'Tempo restante em que param os inimigos',
+      },
+      survivalBotDprFirst: {
+        label: 'Retorno de bots, 1.º objetivo',
+        hint: 'Parte de bots mortos antes de voltarem',
+      },
+      survivalBotDprFinal: {
+        label: 'Retorno de bots, objetivo final',
+        hint: 'Parte de bots mortos antes de voltarem',
+      },
+      survivalBotsMin: {
+        label: 'Bots por objetivo, poucos jogadores',
+        hint: 'Bots somados por objetivo concluído',
+      },
+      survivalBotsMax: {
+        label: 'Bots por objetivo, servidor cheio',
+        hint: 'Bots somados por objetivo concluído',
+      },
+      survivalResetLoadout: {
+        label: 'Repor equipamento ao falhar',
+        hint: 'Equipamento e abastecimento repostos ao falhar',
+      },
+      survivalDefendDistance: {
+        label: 'Distância de defesa dos bots',
+        hint: 'Quão perto os bots chegam antes de defender',
+      },
+      survivalBotMinSpawn: {
+        label: 'Entrada de bots, distância mínima',
+        hint: 'De todos os jogadores',
+      },
+      survivalBotMaxSpawn: {
+        label: 'Entrada de bots, distância máxima',
+        hint: 'Do jogador mais próximo',
+      },
+      survivalBotRespawnDistance: {
+        label: 'Distância para reposicionar bots',
+        hint: 'Bots mais longe do que isto aproximam-se',
+      },
+      survivalBotSpawnDelay: {
+        label: 'Primeiros bots depois de (s)',
+        hint: 'Depois de o jogo começar',
+      },
+      survivalBotRespawnDelay: {
+        label: 'Intervalo de retorno dos bots (s)',
+        hint: 'Entre retornos de bots mortos',
+      },
+      survivalBotReposition: {
+        label: 'Intervalo para mover bots perdidos (s)',
+        hint: 'Entre movimentos de bots perdidos',
+      },
+      survivalSpecialWaves: {
+        label: 'Vagas especiais',
+        hint: 'Vagas com inimigos especiais',
+      },
+      survivalSpecialFrequency: {
+        label: 'Vaga especial a cada N vagas',
+        hint: 'Frequência das vagas especiais',
+      },
+      survivalWaves: {
+        label: 'Vagas iniciais',
+        hint: 'Vagas de reforço de cada equipa',
+      },
+      survivalBonusWaves: {
+        label: 'Vagas bónus por captura',
+        hint: 'Enquanto o depósito da equipa está intacto',
+      },
+      outpostInitialPrepare: {
+        label: 'Preparação no início (s)',
+        hint: 'Antes da primeira vaga',
+      },
+      outpostPrepare: {
+        label: 'Preparação entre vagas (s)',
+        hint: 'Tempo para se preparar',
+      },
+      outpostWaveSupply: {
+        label: 'Abastecimento por vaga sobrevivida',
+        hint: 'Dado a todos os jogadores',
+      },
+      outpostNumWaves: {
+        label: 'Vagas a sobreviver',
+        hint: 'Vagas que os jogadores têm de sobreviver',
+      },
+      outpostDeductWave: {
+        label: 'Perder uma vaga ao recuar',
+        hint: 'Uma vaga é descontada depois de recuar',
+      },
+      outpostResetWaves: {
+        label: 'Repor vagas ao recuar',
+        hint: 'A contagem recomeça depois de recuar',
+      },
+      outpostForceRespawn: {
+        label: 'Renascer todos ao recuar',
+        hint: 'Incluindo os jogadores vivos',
+      },
+      outpostRetreatOnElimination: {
+        label: 'Recuar quando eliminados',
+        hint: 'Recuar em vez de acabar a ronda',
+      },
+      outpostEliminationDelay: {
+        label: 'Atraso depois da eliminação (s)',
+        hint: 'Antes de a equipa renascer mais atrás',
+      },
+      outpostRetreatFinal: {
+        label: 'Recuar na última vaga',
+        hint: 'Recuar em vez de perder o jogo',
+      },
+      outpostDefendTimer: {
+        label: 'Tempo da vaga de ataque (s)',
+        hint: 'Duração de cada vaga de ataque',
+      },
+      outpostFinalDefendTimer: {
+        label: 'Tempo da última vaga (s)',
+        hint: 'Duração da última vaga',
+      },
+      outpostRetreatTimer: {
+        label: 'Tempo para recuar (s)',
+        hint: 'Quando os bots capturam um ponto',
+      },
+      outpostBotsMinObjective: {
+        label: 'Bots por objetivo extra, poucos jogadores',
+        hint: 'Por objetivo ativo adicional',
+      },
+      outpostBotsMaxObjective: {
+        label: 'Bots por objetivo extra, servidor cheio',
+        hint: 'Por objetivo ativo adicional',
+      },
+      outpostBotsMinWave: {
+        label: 'Bots por vaga, poucos jogadores',
+        hint: 'Somados por vaga concluída',
+      },
+      outpostBotsMaxWave: {
+        label: 'Bots por vaga, servidor cheio',
+        hint: 'Somados por vaga concluída',
+      },
+      outpostBotDprFirst: {
+        label: 'Retorno de bots, 1.º objetivo',
+        hint: 'Parte de bots mortos antes de voltarem',
+      },
+      outpostBotDprFinal: {
+        label: 'Retorno de bots, objetivo final',
+        hint: 'Parte de bots mortos antes de voltarem',
+      },
+      outpostBotDprMinTime: {
+        label: 'Retorno de bots: tempo mínimo (s)',
+        hint: 'Tempo de ronda para continuar a voltar',
+      },
+      outpostSpecialWaves: {
+        label: 'Vagas especiais',
+        hint: 'Vagas com inimigos especiais',
+      },
+      outpostSpecialFrequency: {
+        label: 'Vaga especial a cada N vagas',
+        hint: 'Frequência das vagas especiais',
+      },
+      outpostResetLoadout: {
+        label: 'Repor equipamento ao falhar',
+        hint: 'Equipamento e abastecimento repostos ao falhar',
+      },
+      ambushVipRespawn: {
+        label: 'Janela de retorno do VIP (s)',
+        hint: 'Se o VIP sair depois de a ronda começar',
+      },
+      defusalResetTimer: {
+        label: 'Repor o tempo ao capturar',
+        hint: 'Quando um objetivo é capturado',
+      },
+      defusalRoundExtension: {
+        label: 'Extensão do tempo da ronda (s)',
+        hint: 'Somada ao tempo da ronda',
+      },
+      defusalDetonationTime: {
+        label: 'Tempo até à detonação (s)',
+        hint: '-1 = padrão do jogo',
+      },
+      defusalAttackersRespawn: {
+        label: 'Atraso dos atacantes (s)',
+        hint: 'Antes de os atacantes voltarem',
+      },
+      defusalDefendersRespawn: {
+        label: 'Atraso dos defensores (s)',
+        hint: 'Antes de os defensores voltarem',
+      },
+      defusalRigging: {
+        label: 'Tempo para armar (s)',
+        hint: 'Para armar num objetivo',
+      },
+      defusalDefusing: {
+        label: 'Tempo para desarmar (s)',
+        hint: 'Para desarmar um objetivo',
+      },
+      headshotMelee: {
+        label: 'Headshots Only: corpo a corpo também',
+        hint: 'O corpo a corpo também tem de acertar na cabeça',
+      },
+      hotPotatoHeadshots: {
+        label: 'Hot Potato: não em tiros na cabeça',
+        hint: 'Sem granada quando a morte é por tiro na cabeça',
+      },
+      hotPotatoBotsOnly: {
+        label: 'Hot Potato: só bots',
+        hint: 'Só os bots largam granadas',
+      },
+      vampirismFriendlyFire: {
+        label: 'Vampirism: contar fogo amigo',
+        hint: 'O dano a colegas também cura',
+      },
+      vampirismMaxHealth: {
+        label: 'Vampirism: vida máxima',
+        hint: 'Vida máxima que se pode ganhar',
       },
     },
   },

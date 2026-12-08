@@ -281,6 +281,9 @@ export const enUS = {
     mutatorsMissing: 'No installed mod has this mutator: the server will not load it.',
     mutatorsNoMods:
       'No mutator in the installed mods. Subscribe to a mutator mod on mod.io and start the server once to download it.',
+    mutatorsUndocumented: 'From the game, not documented',
+    mutatorsUndocumentedHint:
+      'It is in the game files but not in the official guide, so the app does not know what it does. Test it first.',
     modList: 'Send my mod list to the server (-CmdModList)',
     modListHint:
       'Advanced. Normally the server loads the mods subscribed by its mod.io account. Turn on only if you want to set the list here; recent game versions may ignore it.',
@@ -1130,6 +1133,26 @@ export const enUS = {
     Ultralethal: 'Everyone dies with one shot.',
     Vampirism: 'Gain health equal to the damage you deal to enemies.',
     Warlords: 'Start with 10 supply points.',
+    ArmsRace: 'Every two kills give a new weapon. A kill with the final weapon wins the round.',
+    BudgetAntiquing: 'Normal equipment and explosives, but only old and inexpensive weapons.',
+    ChadTeam666Night: '100 supply points, melee and special enemies, and vampirism.',
+    DesertEaglesOnly: 'Only Desert Eagle pistols, plus normal equipment and explosives.',
+    FullyLoaded:
+      'Every weapon, piece of equipment and explosive in the game is available in the loadout, for any class.',
+    GrenadeLaunchersOnly: 'Only grenade launchers.',
+    Gunslingers: 'Big revolvers only, plus explosives.',
+    LMGOnly: 'Only light machine guns, plus normal equipment and explosives.',
+    MakarovsOnly: 'Makarov pistols are the only option.',
+    NoDeathCam: 'The death camera is off for every player.',
+    NoDrops: 'No picking up weapons from the ground.',
+    NoThirdPerson: 'No third-person camera in spectator mode.',
+    OfficialRules: 'Every game mode is forced to its default rules.',
+    Poor: 'Start with few supply points.',
+    SmallFirefight: 'Firefight for fewer players: fewer rounds, shorter timer and faster captures.',
+    TacticalVoiceChat: 'Dead players can talk to the living; the enemy cannot hear proximity chat.',
+    TieBreaker: 'In Firefight, overtime and a replayed round when it ends in a draw.',
+    Welrods: 'Every player must use the bolt-action Welrod pistol.',
+    WelrodsOnly: 'Only bolt-action Welrod pistols, plus normal equipment and explosives.',
   },
   rules: {
     search: 'Search the game rules',
@@ -1155,6 +1178,14 @@ export const enUS = {
       supply: 'Supply points',
       votes: 'Vote to kick',
       network: 'Performance (Engine.ini)',
+      push: 'Push',
+      frontline: 'Frontline',
+      skirmish: 'Skirmish',
+      survival: 'Survival (coop)',
+      outpost: 'Outpost (coop)',
+      ambush: 'Ambush',
+      defusal: 'Defusal',
+      mutators: 'Mutator options',
     },
     items: {
       aiDifficulty: {
@@ -1363,7 +1394,7 @@ export const enUS = {
       },
       maximumSupply: {
         label: 'Maximum supply points',
-        hint: 'Limit that can be earned',
+        hint: 'Limit that can be earned; -1 = no limit',
       },
       supplyGain: {
         label: 'Earn supply during the round',
@@ -1396,6 +1427,374 @@ export const enUS = {
       maxInternetClientRate: {
         label: 'Max client rate (internet)',
         hint: 'Bytes per second per player',
+      },
+      radioLocal: {
+        label: 'Radio also on local voice',
+        hint: 'Radio chat is also heard nearby',
+      },
+      restrictedAreaBoth: {
+        label: 'Restricted areas for both teams',
+        hint: 'Show the restricted areas to both teams',
+      },
+      startIntermission: {
+        label: 'Wait for players at the start (s)',
+        hint: 'Extra time for players before the game',
+      },
+      winTime: {
+        label: 'Freeze after a round (s)',
+        hint: 'Before the round results screen',
+      },
+      postGameTime: {
+        label: 'Time after the game (s)',
+        hint: 'Between the last round and game over',
+      },
+      idleCheck: {
+        label: 'Idle check every (s)',
+        hint: 'How often idle players are checked',
+      },
+      thirdPersonSpectate: {
+        label: 'Third-person spectating',
+        hint: 'Spectators can use the third-person camera',
+      },
+      gameTimeLimit: {
+        label: 'Game time limit (s)',
+        hint: 'Maximum length of a game; -1 = off',
+      },
+      overTime: {
+        label: 'Overtime (s)',
+        hint: 'When an objective is contested at the end',
+      },
+      autoAssignTeams: {
+        label: 'Assign teams on connect',
+        hint: 'Players get a team when they join',
+      },
+      teamSwitchTime: {
+        label: 'Time between team switches (s)',
+        hint: 'Minimum time before switching again',
+      },
+      switchTeamsEvery: {
+        label: 'Swap teams every N rounds',
+        hint: '0 = never, 1 = every round, 2 = every other',
+      },
+      supplyInstant: {
+        label: 'Award supply at once',
+        hint: 'Earned points come right away',
+      },
+      supplyGainFrequency: {
+        label: 'Score per supply point',
+        hint: 'Score needed to earn one point',
+      },
+      soloWaves: {
+        label: 'Reinforcement waves',
+        hint: 'Uses the local play wave system',
+      },
+      voteTargetEnemies: {
+        label: 'Vote can target enemies',
+        hint: 'Allow a vote to kick an enemy player',
+      },
+      voteRequiresMinimum: {
+        label: 'Minimum players to start a vote',
+        hint: 'A minimum must take part before it starts',
+      },
+      voteIdleBan: {
+        label: 'Ban for idle players (s)',
+        hint: '-1 = kick only',
+      },
+      voteMinRatio: {
+        label: 'Minimum team share to start',
+        hint: 'Part of the team needed to start a vote',
+      },
+      voteYesMargin: {
+        label: 'Yes votes over no',
+        hint: 'How many more yes than no to pass',
+      },
+      voteTimeout: {
+        label: 'Time between votes (s)',
+        hint: 'Before the vote can be called again',
+      },
+      pushRoundExtension: {
+        label: 'Extra time per capture (s)',
+        hint: 'Round time added on each capture',
+      },
+      pushAttackerWaves: {
+        label: 'Attacker waves per objective',
+        hint: 'Reinforcement waves for attackers',
+      },
+      pushAttackerDpr: {
+        label: 'Attacker wave: share dead',
+        hint: 'Share of attackers dead to call a wave',
+      },
+      pushAttackerTimer: {
+        label: 'Attacker wave timer (s)',
+        hint: 'Time for the attacker wave',
+      },
+      pushDefenderWaves: {
+        label: 'Defender waves per objective',
+        hint: 'Reinforcement waves for defenders',
+      },
+      pushDefenderDpr: {
+        label: 'Defender wave: share dead',
+        hint: 'Share of defenders dead to call a wave',
+      },
+      pushDefenderTimer: {
+        label: 'Defender wave timer (s)',
+        hint: 'Time for the defender wave',
+      },
+      pushLastStand: {
+        label: 'Last stand delay (s)',
+        hint: 'Before the last defender spawn closes',
+      },
+      pushAdvanceSpawns: {
+        label: 'Attacker spawn advance (s)',
+        hint: 'Delay to move the attacker spawns',
+      },
+      frontlineWaves: {
+        label: 'Starting waves',
+        hint: 'Waves each team starts with',
+      },
+      frontlineBonusWaves: {
+        label: 'Waves per capture',
+        hint: 'Waves a team gains for capturing',
+      },
+      frontlineRegress: {
+        label: 'Fallback time (s)',
+        hint: 'Time to fall back after losing a point',
+      },
+      skirmishWaves: {
+        label: 'Starting waves',
+        hint: 'Reinforcement waves for each team',
+      },
+      skirmishBonusWaves: {
+        label: 'Bonus waves per capture',
+        hint: 'While the team cache is intact',
+      },
+      survivalRoundExtension: {
+        label: 'Extra time per capture (s)',
+        hint: 'Round time added after each capture',
+      },
+      survivalNumWaves: {
+        label: 'Captures to win',
+        hint: 'Including extraction; some values break maps',
+      },
+      survivalExtraction: {
+        label: 'Extraction at the end',
+        hint: 'Extraction with the final counterattack',
+      },
+      survivalExtractionHold: {
+        label: 'Extraction hold time (s)',
+        hint: 'How long to hold the extraction',
+      },
+      survivalExtractionSpawnStop: {
+        label: 'Stop enemies before the end (s)',
+        hint: 'Time left when enemies stop spawning',
+      },
+      survivalBotDprFirst: {
+        label: 'Bot respawn, first objective',
+        hint: 'Share of bots dead before they return',
+      },
+      survivalBotDprFinal: {
+        label: 'Bot respawn, final objective',
+        hint: 'Share of bots dead before they return',
+      },
+      survivalBotsMin: {
+        label: 'Bots per objective, few players',
+        hint: 'Bots added per completed objective',
+      },
+      survivalBotsMax: {
+        label: 'Bots per objective, full server',
+        hint: 'Bots added per completed objective',
+      },
+      survivalResetLoadout: {
+        label: 'Reset loadout on failure',
+        hint: 'Loadout and supply reset when the team fails',
+      },
+      survivalDefendDistance: {
+        label: 'Bot defend distance',
+        hint: 'How close bots get before defending',
+      },
+      survivalBotMinSpawn: {
+        label: 'Bot spawn, minimum distance',
+        hint: 'From every player',
+      },
+      survivalBotMaxSpawn: {
+        label: 'Bot spawn, maximum distance',
+        hint: 'From the nearest player',
+      },
+      survivalBotRespawnDistance: {
+        label: 'Bot reposition distance',
+        hint: 'Bots farther than this move closer',
+      },
+      survivalBotSpawnDelay: {
+        label: 'First bots after (s)',
+        hint: 'After the game begins',
+      },
+      survivalBotRespawnDelay: {
+        label: 'Bot respawn interval (s)',
+        hint: 'Between respawns of dead bots',
+      },
+      survivalBotReposition: {
+        label: 'Lost bot move interval (s)',
+        hint: 'Between moves of lost bots',
+      },
+      survivalSpecialWaves: {
+        label: 'Special waves',
+        hint: 'Waves with special enemies',
+      },
+      survivalSpecialFrequency: {
+        label: 'Special wave every N waves',
+        hint: 'How often special waves come',
+      },
+      survivalWaves: {
+        label: 'Starting waves',
+        hint: 'Reinforcement waves for each team',
+      },
+      survivalBonusWaves: {
+        label: 'Bonus waves per capture',
+        hint: 'While the team cache is intact',
+      },
+      outpostInitialPrepare: {
+        label: 'Preparation at the start (s)',
+        hint: 'Before the first wave',
+      },
+      outpostPrepare: {
+        label: 'Preparation between waves (s)',
+        hint: 'Time to get ready',
+      },
+      outpostWaveSupply: {
+        label: 'Supply per wave survived',
+        hint: 'Given to every player',
+      },
+      outpostNumWaves: {
+        label: 'Waves to survive',
+        hint: 'Waves the players must survive',
+      },
+      outpostDeductWave: {
+        label: 'Lose a wave on retreat',
+        hint: 'A wave is deducted after falling back',
+      },
+      outpostResetWaves: {
+        label: 'Reset waves on retreat',
+        hint: 'The wave count restarts after falling back',
+      },
+      outpostForceRespawn: {
+        label: 'Respawn everyone on retreat',
+        hint: 'Including the players still alive',
+      },
+      outpostRetreatOnElimination: {
+        label: 'Retreat when eliminated',
+        hint: 'Fall back instead of ending the round',
+      },
+      outpostEliminationDelay: {
+        label: 'Delay after elimination (s)',
+        hint: 'Before the team respawns further back',
+      },
+      outpostRetreatFinal: {
+        label: 'Retreat on the final wave',
+        hint: 'Fall back instead of losing the game',
+      },
+      outpostDefendTimer: {
+        label: 'Attack wave time (s)',
+        hint: 'Length of each attack wave',
+      },
+      outpostFinalDefendTimer: {
+        label: 'Final wave time (s)',
+        hint: 'Length of the last wave',
+      },
+      outpostRetreatTimer: {
+        label: 'Time to retreat (s)',
+        hint: 'When the bots capture a point',
+      },
+      outpostBotsMinObjective: {
+        label: 'Bots per extra objective, few players',
+        hint: 'Per additional active objective',
+      },
+      outpostBotsMaxObjective: {
+        label: 'Bots per extra objective, full server',
+        hint: 'Per additional active objective',
+      },
+      outpostBotsMinWave: {
+        label: 'Bots per wave, few players',
+        hint: 'Added per completed wave',
+      },
+      outpostBotsMaxWave: {
+        label: 'Bots per wave, full server',
+        hint: 'Added per completed wave',
+      },
+      outpostBotDprFirst: {
+        label: 'Bot respawn, first objective',
+        hint: 'Share of bots dead before they return',
+      },
+      outpostBotDprFinal: {
+        label: 'Bot respawn, final objective',
+        hint: 'Share of bots dead before they return',
+      },
+      outpostBotDprMinTime: {
+        label: 'Bot respawn: minimum time left (s)',
+        hint: 'Round time needed to keep respawning',
+      },
+      outpostSpecialWaves: {
+        label: 'Special waves',
+        hint: 'Waves with special enemies',
+      },
+      outpostSpecialFrequency: {
+        label: 'Special wave every N waves',
+        hint: 'How often special waves come',
+      },
+      outpostResetLoadout: {
+        label: 'Reset loadout on failure',
+        hint: 'Loadout and supply reset when the team fails',
+      },
+      ambushVipRespawn: {
+        label: 'VIP respawn window (s)',
+        hint: 'If the VIP leaves after the round starts',
+      },
+      defusalResetTimer: {
+        label: 'Reset timer on capture',
+        hint: 'When an objective is captured',
+      },
+      defusalRoundExtension: {
+        label: 'Round time extension (s)',
+        hint: 'Added to the round timer',
+      },
+      defusalDetonationTime: {
+        label: 'Time to detonation (s)',
+        hint: '-1 = game default',
+      },
+      defusalAttackersRespawn: {
+        label: 'Attacker respawn delay (s)',
+        hint: 'Before attackers return',
+      },
+      defusalDefendersRespawn: {
+        label: 'Defender respawn delay (s)',
+        hint: 'Before defenders return',
+      },
+      defusalRigging: {
+        label: 'Time to rig (s)',
+        hint: 'To plant at an objective',
+      },
+      defusalDefusing: {
+        label: 'Time to defuse (s)',
+        hint: 'To defuse an objective',
+      },
+      headshotMelee: {
+        label: 'Headshots Only: melee too',
+        hint: 'Melee must also hit the head',
+      },
+      hotPotatoHeadshots: {
+        label: 'Hot Potato: not on headshots',
+        hint: 'No grenade when killed by a headshot',
+      },
+      hotPotatoBotsOnly: {
+        label: 'Hot Potato: bots only',
+        hint: 'Only bots drop grenades',
+      },
+      vampirismFriendlyFire: {
+        label: 'Vampirism: count friendly fire',
+        hint: 'Damage to teammates also heals',
+      },
+      vampirismMaxHealth: {
+        label: 'Vampirism: maximum health',
+        hint: 'Most health that can be gained',
       },
     },
   },

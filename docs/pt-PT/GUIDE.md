@@ -60,7 +60,7 @@ Abra **Servidor**. Os separadores são:
   continua lá para o resto.
   Um servidor novo começa com a rotação padrão dos mapas do jogo, no modo do mapa inicial; **Usar a rotação
   padrão** volta a preenchê-la a qualquer momento. Só aparecem os mods da conta do mod.io do servidor.
-- **Regras do jogo:** bots e dificuldade, tempos, fogo amigo, chat e voz, votações e mais. Deixe desligado para
+- **Regras do jogo:** bots e dificuldade, tempos, fogo amigo, chat e voz, votações, cada modo de jogo e as opções de alguns mutators. Deixe desligado para
   manter os ficheiros como estão.
   Se o servidor já define regras, a aba oferece **Usar as regras do servidor**.
 - **Administradores:** o SteamID64 de cada administrador (o guia mostra como o encontrar).

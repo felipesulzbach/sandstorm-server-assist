@@ -184,7 +184,14 @@ func (s *ServerAPI) TestDiscord() error {
 // ---- catálogos e perfis ----
 
 // Mutators devolve os mutators do jogo.
-func (c *ConfigAPI) Mutators() []server.Mutator { return server.Mutators }
+func (c *ConfigAPI) Mutators() []server.Mutator {
+	// Os do guia e os que só existem nos arquivos do jogo instalado (ADR-049).
+	dir := c.a.cfg.Profile().ServerDir
+	if dir == "" {
+		return server.GameMutators(nil)
+	}
+	return server.GameMutators(modio.BaseMutators(filepath.Join(dir, "Insurgency", "Content", "Paks")))
+}
 
 // ModMutators devolve os mutators achados nos mods instalados (lidos dos .pak, ADR-023).
 func (c *ConfigAPI) ModMutators() []modio.ModMutator { return modio.Mutators(modio.RootDir()) }

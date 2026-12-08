@@ -4,6 +4,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"regexp"
 	"sort"
 	"strings"
 
@@ -238,5 +239,33 @@ func ScenarioIDs(root string) []string {
 	for _, im := range scanMods(root) {
 		out = append(out, im.contents.Scenarios...)
 	}
+	return out
+}
+
+// reBaseMutator: um mutator do jogo nos .pak do servidor (Insurgency/Content/Game/Mutators/BP_Mutator_<Nome>.uasset).
+var reBaseMutator = regexp.MustCompile(`(?i)/Game/Mutators/BP_Mutator_([A-Za-z0-9_]{1,64})\.uasset$`)
+
+// BaseMutators lista os mutators que existem nos arquivos do jogo instalado (só os índices dos .pak), para mostrar os
+// que não estão no guia oficial (ADR-049). Vazio sem servidor instalado.
+func BaseMutators(paksDir string) []string {
+	paks, _ := filepath.Glob(filepath.Join(paksDir, "*.pak"))
+	if len(paks) > maxPaks {
+		paks = paks[:maxPaks]
+	}
+	var out []string
+	seen := map[string]bool{}
+	for _, p := range paks {
+		files, err := pakFiles(p)
+		if err != nil {
+			continue
+		}
+		for _, f := range files {
+			if m := reBaseMutator.FindStringSubmatch(f.Path); m != nil && !seen[m[1]] {
+				seen[m[1]] = true
+				out = append(out, m[1])
+			}
+		}
+	}
+	sort.Strings(out)
 	return out
 }

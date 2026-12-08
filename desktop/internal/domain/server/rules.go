@@ -47,7 +47,8 @@ type RuleDef struct {
 }
 
 // Grupos da aba Regras, na ordem da tela.
-var RuleGroups = []string{"coop", "checkpoint", "objectives", "friendlyFire", "teamKills", "chat", "match", "supply", "votes", "network"}
+var RuleGroups = []string{"coop", "checkpoint", "push", "frontline", "skirmish", "survival", "outpost", "ambush", "defusal",
+	"objectives", "friendlyFire", "teamKills", "chat", "match", "supply", "votes", "mutators", "network"}
 
 const (
 	secGame   = "/Script/Insurgency.INSGameMode"
@@ -58,6 +59,17 @@ const (
 	secVote   = "/Script/Insurgency.VoteIssueKick"
 	secNet    = "/Script/OnlineSubsystemUtils.IpNetDriver"
 	voteIssue = "/Script/Insurgency.VoteIssueKick"
+	// Modos de jogo e opções de mutators (Server Admin Guide, 08/12/2026, ADR-049).
+	secPush     = "/Script/Insurgency.INSPushGameMode"
+	secFront    = "/Script/Insurgency.INSFrontlineGameMode"
+	secSkirm    = "/Script/Insurgency.INSSkirmishGameMode"
+	secSurv     = "/Script/Insurgency.INSSurvivalGameMode"
+	secOutpost  = "/Script/Insurgency.INSOutpostGameMode"
+	secAmbush   = "/Script/Insurgency.INSAmbushGameMode"
+	secDefuse   = "/Script/Insurgency.INSDefuseGameMode"
+	secHeadshot = "/Script/Insurgency.Mutator_HeadshotOnly"
+	secPotato   = "/Script/Insurgency.Mutator_HotPotato"
+	secVampire  = "/Script/Insurgency.Mutator_Vampirism"
 )
 
 func b(id, group, sec, key, def string) RuleDef {
@@ -138,7 +150,8 @@ var Rules = []RuleDef{
 	n("botQuota", "match", secMulti, "BotQuota", 0, 32, ""),
 	// Suprimentos
 	n("initialSupply", "supply", secMulti, "InitialSupply", 0, 100, "15"),
-	n("maximumSupply", "supply", secMulti, "MaximumSupply", 0, 100, "15"),
+	// -1 = sem teto: é o valor que o próprio jogo usa (o mutator Soldier of Fortune grava MaximumSupply = -1).
+	n("maximumSupply", "supply", secMulti, "MaximumSupply", -1, 100, "15"),
 	b("supplyGain", "supply", secMulti, "bSupplyGainEnabled", "False"),
 	// Votação para expulsar (Player Voting)
 	func() RuleDef {
@@ -149,6 +162,100 @@ var Rules = []RuleDef{
 	n("voteMinPlayers", "votes", secVote, "MinimumPlayersRequired", 1, 64, "3"),
 	f("votePassRatio", "votes", secVote, "VotePassRatio", 0, 1, "0.75"),
 	n("voteBanDuration", "votes", secVote, "DefaultVoteBanDuration", -1, 604800, "120"),
+	// Do Server Admin Guide, conferido em 08/12/2026 (ADR-049): opções gerais que faltavam, modos de jogo e
+	// mutators. Caminhos de arquivos internos (StartingItems, *AssetPath, classes de granada) e Activity* ficam de fora.
+	b("radioLocal", "chat", secGame, "bVoiceRadioBroadcastLocal", "False"),
+	b("restrictedAreaBoth", "objectives", secGame, "bShowRestrictedAreaBothTeam", "False"),
+	n("startIntermission", "match", secMulti, "GameStartingIntermissionTime", 0, 600, "5"),
+	n("winTime", "match", secMulti, "WinTime", 0, 600, "5"),
+	n("postGameTime", "match", secMulti, "PostGameTime", 0, 600, "15"),
+	n("idleCheck", "match", secMulti, "IdleCheckFrequency", 1, 600, "30"),
+	b("thirdPersonSpectate", "match", secMulti, "bAllowThirdPersonSpectate", "False"),
+	n("gameTimeLimit", "match", secMulti, "GameTimeLimit", -1, 86400, "-1"),
+	n("overTime", "match", secMulti, "OverTime", 0, 3600, "60"),
+	b("autoAssignTeams", "friendlyFire", secMulti, "bAutoAssignTeams", "True"),
+	n("teamSwitchTime", "friendlyFire", secMulti, "TeamSwitchTime", 0, 600, "10"),
+	n("switchTeamsEvery", "friendlyFire", secMulti, "SwitchTeamsEveryRound", 0, 100, ""),
+	b("supplyInstant", "supply", secMulti, "bAwardSupplyInstantly", "False"),
+	n("supplyGainFrequency", "supply", secMulti, "SupplyGainFrequency", 1, 100000, "150"),
+	b("soloWaves", "checkpoint", secCheck, "bForceSoloWaves", "True"),
+	b("voteTargetEnemies", "votes", secVote, "bCanTargetEnemies", "False"),
+	b("voteRequiresMinimum", "votes", secVote, "bRequiresMinimumToStart", "True"),
+	n("voteIdleBan", "votes", secVote, "IdleVoteBanDuration", -1, 604800, "-1"),
+	f("voteMinRatio", "votes", secVote, "MinimumPlayerRatio", 0, 1, "0.25"),
+	n("voteYesMargin", "votes", secVote, "MinimumYesNoDifference", 0, 64, "2"),
+	n("voteTimeout", "votes", secVote, "VoteTimeout", 0, 3600, "90"),
+	n("pushRoundExtension", "push", secPush, "RoundTimeExtension", 0, 3600, "300"),
+	n("pushAttackerWaves", "push", secPush, "AttackerWavesPerObjective", 0, 100, "5"),
+	f("pushAttackerDpr", "push", secPush, "AttackerWaveDPR", 0, 1, "0.25"),
+	n("pushAttackerTimer", "push", secPush, "AttackerWaveTimer", 0, 600, "20"),
+	n("pushDefenderWaves", "push", secPush, "DefenderWavesPerObjective", 0, 100, "5"),
+	f("pushDefenderDpr", "push", secPush, "DefenderWaveDPR", 0, 1, "0.25"),
+	n("pushDefenderTimer", "push", secPush, "DefenderWaveTimer", 0, 600, "35"),
+	n("pushLastStand", "push", secPush, "LastStandSetupDelay", 0, 600, "10"),
+	n("pushAdvanceSpawns", "push", secPush, "AdvanceAttackerSpawnsDelay", 0, 600, "30"),
+	n("frontlineWaves", "frontline", secFront, "StartingWaves", 0, 100, "15"),
+	n("frontlineBonusWaves", "frontline", secFront, "CapturingBonusWave", 0, 100, "2"),
+	n("frontlineRegress", "frontline", secFront, "RegressSpawnsTimer", 0, 600, "10"),
+	n("skirmishWaves", "skirmish", secSkirm, "DefaultReinforcementWaves", 0, 100, "5"),
+	n("skirmishBonusWaves", "skirmish", secSkirm, "CaptureBonusWaves", 0, 100, "1"),
+	n("survivalRoundExtension", "survival", secSurv, "RoundTimeExtension", 0, 3600, "300"),
+	n("survivalNumWaves", "survival", secSurv, "NumWaves", 1, 50, "7"),
+	b("survivalExtraction", "survival", secSurv, "bEnableExtractionObjective", "True"),
+	n("survivalExtractionHold", "survival", secSurv, "ExtractionObjectiveHoldTime", 0, 3600, "150"),
+	n("survivalExtractionSpawnStop", "survival", secSurv, "ExtractionSpawnStopTime", 0, 3600, "0"),
+	f("survivalBotDprFirst", "survival", secSurv, "BotDPRRespawnFirst", 0, 1, "0.3"),
+	f("survivalBotDprFinal", "survival", secSurv, "BotDPRRespawnFinal", 0, 1, "0.1"),
+	f("survivalBotsMin", "survival", secSurv, "MinimumBotsPerCompletedObjective", 0, 20, "0.5"),
+	f("survivalBotsMax", "survival", secSurv, "MaximumBotsPerCompletedObjective", 0, 20, "1"),
+	b("survivalResetLoadout", "survival", secSurv, "bResetLoadoutOnNewRound", "False"),
+	n("survivalDefendDistance", "survival", secSurv, "ObjectiveDefendDistance", 0, 100000, "2000"),
+	n("survivalBotMinSpawn", "survival", secSurv, "BotMinimumSpawnRange", 0, 100000, "3000"),
+	n("survivalBotMaxSpawn", "survival", secSurv, "BotMaximumSpawnRange", 0, 100000, "5000"),
+	n("survivalBotRespawnDistance", "survival", secSurv, "BotRespawnDistance", 0, 100000, "10000"),
+	n("survivalBotSpawnDelay", "survival", secSurv, "BotSpawnDelay", 0, 600, "10"),
+	n("survivalBotRespawnDelay", "survival", secSurv, "BotRespawnDelay", 0, 600, "1"),
+	n("survivalBotReposition", "survival", secSurv, "BotRepositionDelay", 0, 600, "1"),
+	b("survivalSpecialWaves", "survival", secSurv, "bUseSpecialWaves", "True"),
+	n("survivalSpecialFrequency", "survival", secSurv, "SpecialWaveFrequency", 1, 50, "2"),
+	n("survivalWaves", "survival", secSurv, "DefaultReinforcementWaves", 0, 100, "5"),
+	n("survivalBonusWaves", "survival", secSurv, "CaptureBonusWaves", 0, 100, "1"),
+	n("outpostInitialPrepare", "outpost", secOutpost, "InitialPrepareTimer", 0, 600, "15"),
+	n("outpostPrepare", "outpost", secOutpost, "PrepareTimer", 0, 600, "45"),
+	n("outpostWaveSupply", "outpost", secOutpost, "WaveSurvivalSupplyAward", 0, 100, "1"),
+	n("outpostNumWaves", "outpost", secOutpost, "NumWaves", 1, 50, "7"),
+	b("outpostDeductWave", "outpost", secOutpost, "bDeductWaveAfterRetreat", "False"),
+	b("outpostResetWaves", "outpost", secOutpost, "bResetWavesOnRetreat", "False"),
+	b("outpostForceRespawn", "outpost", secOutpost, "bForceRespawnOnRetreat", "True"),
+	b("outpostRetreatOnElimination", "outpost", secOutpost, "bRetreatOnElimination", "True"),
+	n("outpostEliminationDelay", "outpost", secOutpost, "EliminationRetreatDelay", 0, 600, "2"),
+	b("outpostRetreatFinal", "outpost", secOutpost, "bAllowRetreatOnFinalWave", "True"),
+	n("outpostDefendTimer", "outpost", secOutpost, "DefendTimer", 0, 3600, "120"),
+	n("outpostFinalDefendTimer", "outpost", secOutpost, "FinalDefendTimer", 0, 3600, "180"),
+	n("outpostRetreatTimer", "outpost", secOutpost, "RetreatTimer", 0, 600, "0"),
+	n("outpostBotsMinObjective", "outpost", secOutpost, "MinimumBotsPerAdditionalObjective", 0, 50, "2"),
+	n("outpostBotsMaxObjective", "outpost", secOutpost, "MaximumBotsPerAdditionalObjective", 0, 50, "6"),
+	f("outpostBotsMinWave", "outpost", secOutpost, "MinimumBotsPerCompletedWave", 0, 20, "0.5"),
+	f("outpostBotsMaxWave", "outpost", secOutpost, "MaximumBotsPerCompletedWave", 0, 20, "1"),
+	f("outpostBotDprFirst", "outpost", secOutpost, "BotDPRRespawnFirst", 0, 1, "0.5"),
+	f("outpostBotDprFinal", "outpost", secOutpost, "BotDPRRespawnFinal", 0, 1, "0.2"),
+	n("outpostBotDprMinTime", "outpost", secOutpost, "BotDPRMinimumTimeRemaining", 0, 3600, "15"),
+	b("outpostSpecialWaves", "outpost", secOutpost, "bUseSpecialWaves", "True"),
+	n("outpostSpecialFrequency", "outpost", secOutpost, "SpecialWaveFrequency", 1, 50, "2"),
+	b("outpostResetLoadout", "outpost", secOutpost, "bResetLoadoutOnNewRound", "True"),
+	n("ambushVipRespawn", "ambush", secAmbush, "TimeForVIPRespawn", 0, 600, "30"),
+	b("defusalResetTimer", "defusal", secDefuse, "bResetTimer", "True"),
+	f("defusalRoundExtension", "defusal", secDefuse, "RoundTimeExtension", 0, 3600, "0"),
+	f("defusalDetonationTime", "defusal", secDefuse, "DetonationTime", -1, 3600, "-1"),
+	f("defusalAttackersRespawn", "defusal", secDefuse, "AttackersRespawnDelay", 0, 600, "10"),
+	f("defusalDefendersRespawn", "defusal", secDefuse, "DefendersRespawnDelay", 0, 600, "10"),
+	f("defusalRigging", "defusal", secDefuse, "RiggingDuration", 0, 600, "5"),
+	f("defusalDefusing", "defusal", secDefuse, "DefusingDuration", 0, 600, "5"),
+	b("headshotMelee", "mutators", secHeadshot, "bCheckMeleeDamage", "False"),
+	b("hotPotatoHeadshots", "mutators", secPotato, "bIgnoreHeadshots", "False"),
+	b("hotPotatoBotsOnly", "mutators", secPotato, "bBotsOnly", "False"),
+	b("vampirismFriendlyFire", "mutators", secVampire, "bCountFriendlyFire", "False"),
+	n("vampirismMaxHealth", "mutators", secVampire, "MaxHealth", 1, 10000, "1000"),
 	// Rede (Engine.ini)
 	eng(n("tickRate", "network", secNet, "NetServerMaxTickRate", 10, 128, "")),
 	eng(n("maxClientRate", "network", secNet, "MaxClientRate", 2500, 1000000, "")),

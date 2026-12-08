@@ -2,7 +2,9 @@ package server
 
 import (
 	"regexp"
+	"sort"
 	"strings"
+	"unicode"
 
 	"sandstorm-server-assist/desktop/internal/domain/problems"
 )
@@ -16,6 +18,8 @@ type Mutator struct {
 	Label     string   `json:"label"`
 	Changes   []string `json:"changes"`
 	Conflicts []string `json:"conflicts"`
+	// Undocumented: está nos arquivos do jogo, mas não no guia oficial (ADR-049). O app não sabe o que ele faz.
+	Undocumented bool `json:"undocumented"`
 }
 
 // Ajustes que os mutators do jogo trocam, conferidos nos arquivos do jogo (Insurgency/Content/Game/Mutators no
@@ -28,7 +32,8 @@ const (
 	ChangeCaptureTime = "captureTime"
 )
 
-// Mutators são os mutators que vêm com o jogo (Server Admin Guide). Mutators de mods continuam aceitos pelo nome.
+// Mutators são os mutators que vêm com o jogo (Server Admin Guide: 44 na tabela de 08/12/2026). Mutators de mods
+// continuam aceitos pelo nome.
 var Mutators = withConflicts([]Mutator{
 	{ID: "AllYouCanEat", Label: "All You Can Eat", Changes: []string{ChangeSupply}},
 	{ID: "AntiMaterielRiflesOnly", Label: "Anti-Materiel Only", Changes: []string{ChangeLoadout}},
@@ -54,6 +59,26 @@ var Mutators = withConflicts([]Mutator{
 	{ID: "Strapped", Label: "Strapped", Changes: []string{ChangeSupply}},
 	{ID: "Ultralethal", Label: "Ultralethal"},
 	{ID: "Vampirism", Label: "Vampirism"},
+	// Também do guia (tabela "File Name / Mutator Name" do Server Admin Guide, conferida em 08/12/2026, ADR-049).
+	{ID: "ArmsRace", Label: "Arm's Race", Changes: []string{ChangeLoadout}},
+	{ID: "BudgetAntiquing", Label: "Budget Antiquing", Changes: []string{ChangeLoadout}},
+	{ID: "ChadTeam666Night", Label: "ChadTeam666", Changes: []string{ChangeSupply}},
+	{ID: "DesertEaglesOnly", Label: "Desert Eagles Only", Changes: []string{ChangeLoadout}},
+	{ID: "FullyLoaded", Label: "Fully Loaded", Changes: []string{ChangeLoadout}},
+	{ID: "GrenadeLaunchersOnly", Label: "Grenade Launchers Only", Changes: []string{ChangeLoadout}},
+	{ID: "Gunslingers", Label: "Gunslingers", Changes: []string{ChangeLoadout}},
+	{ID: "LMGOnly", Label: "First Blood", Changes: []string{ChangeLoadout}},
+	{ID: "MakarovsOnly", Label: "Makarovs Only", Changes: []string{ChangeLoadout}},
+	{ID: "NoDeathCam", Label: "No Death Camera"},
+	{ID: "NoDrops", Label: "No Drops"},
+	{ID: "NoThirdPerson", Label: "No Third Person"},
+	{ID: "OfficialRules", Label: "Official Rules"},
+	{ID: "Poor", Label: "Poor", Changes: []string{ChangeSupply}},
+	{ID: "SmallFirefight", Label: "Small Firefight", Changes: []string{ChangeCaptureTime}},
+	{ID: "TacticalVoiceChat", Label: "Tactical Voice Chat"},
+	{ID: "TieBreaker", Label: "Tie Breaker"},
+	{ID: "Welrods", Label: "WELRODS!", Changes: []string{ChangeLoadout}},
+	{ID: "WelrodsOnly", Label: "Welrods Only", Changes: []string{ChangeLoadout}},
 	{ID: "Warlords", Label: "Warlords", Changes: []string{ChangeSupply}},
 })
 
@@ -182,4 +207,40 @@ func SetLineLighting(line, lighting string) string {
 		inner += `,Lighting="` + lighting + `"`
 	}
 	return "(" + inner + ")"
+}
+
+// GameMutators junta os mutators do guia com os que existem nos arquivos do jogo instalado e não estão no guia
+// (found, lidos dos .pak do servidor: Game/Mutators/BP_Mutator_<Nome>), marcados Undocumented (ADR-049). Fully
+// Loaded, por exemplo, só existe nos arquivos. Nomes inválidos ficam de fora.
+func GameMutators(found []string) []Mutator {
+	out := append([]Mutator{}, Mutators...)
+	known := map[string]bool{}
+	for _, m := range Mutators {
+		known[strings.ToLower(m.ID)] = true
+	}
+	var extra []Mutator
+	for _, id := range found {
+		if !mutatorRe.MatchString(id) || known[strings.ToLower(id)] {
+			continue
+		}
+		known[strings.ToLower(id)] = true
+		extra = append(extra, Mutator{ID: id, Label: splitWords(id), Changes: []string{}, Conflicts: []string{},
+			Undocumented: true})
+	}
+	sort.Slice(extra, func(i, j int) bool { return extra[i].Label < extra[j].Label })
+	return append(out, extra...)
+}
+
+// splitWords: "FullyLoaded" → "Fully Loaded", "LMGOnly" → "LMG Only".
+func splitWords(id string) string {
+	r := []rune(strings.ReplaceAll(id, "_", " "))
+	var b strings.Builder
+	for i, c := range r {
+		if i > 0 && unicode.IsUpper(c) && r[i-1] != ' ' &&
+			(unicode.IsLower(r[i-1]) || (i+1 < len(r) && unicode.IsLower(r[i+1]))) {
+			b.WriteRune(' ')
+		}
+		b.WriteRune(c)
+	}
+	return b.String()
 }

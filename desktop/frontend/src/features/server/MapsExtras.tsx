@@ -57,7 +57,11 @@ export function MutatorPicker({
   // Busca pelo nome, pela chave do jogo e pela descrição (só esconde da lista; os marcados continuam marcados).
   const modsShown = (mods ?? []).filter((m) => matches(query, m.id, m.modName));
   const missingShown = missing.filter((id) => matches(query, id));
-  const gameShown = list.filter((m) => matches(query, m.id, m.label, t(`mutators.${m.id}`)));
+  // Do guia oficial, e os que só existem nos arquivos do jogo instalado (sem descrição, ADR-049).
+  const hintOf = (m: Mutator) =>
+    m.undocumented ? t('server.mutatorsUndocumentedHint') : t(`mutators.${m.id}`);
+  const gameShown = list.filter((m) => !m.undocumented && matches(query, m.id, m.label, hintOf(m)));
+  const undocShown = list.filter((m) => m.undocumented && matches(query, m.id, m.label));
   const searching = query.trim() !== '';
 
   const item = (
@@ -139,9 +143,18 @@ export function MutatorPicker({
             </div>
           </>
         )}
-        {searching && modsShown.length + missingShown.length + gameShown.length === 0 && (
-          <p className="muted">{t('common.noResults', { query })}</p>
+        {undocShown.length > 0 && (
+          <>
+            <p className="mutators__group">{t('server.mutatorsUndocumented')}</p>
+            <div className="mutators__grid">
+              {undocShown.map((m) => item(m.id, m.label, hintOf(m), 'game', blockers(m)))}
+            </div>
+          </>
         )}
+        {searching &&
+          modsShown.length + missingShown.length + gameShown.length + undocShown.length === 0 && (
+            <p className="muted">{t('common.noResults', { query })}</p>
+          )}
       </div>
     </div>
   );

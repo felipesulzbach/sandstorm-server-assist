@@ -1600,6 +1600,7 @@ export namespace server {
 	    label: string;
 	    changes: string[];
 	    conflicts: string[];
+	    undocumented: boolean;
 	
 	    static createFrom(source: any = {}) {
 	        return new Mutator(source);
@@ -1611,6 +1612,7 @@ export namespace server {
 	        this.label = source["label"];
 	        this.changes = source["changes"];
 	        this.conflicts = source["conflicts"];
+	        this.undocumented = source["undocumented"];
 	    }
 	}
 	export class PortConflict {

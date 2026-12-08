@@ -165,3 +165,20 @@ func TestAutomation(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+// Máximo de abastecimento sem teto (-1, como o jogo usa no Soldier of Fortune): aceito, gravado e lido de volta.
+func TestUnlimitedMaximumSupply(t *testing.T) {
+	if v, err := NormalizeRule("maximumSupply", "-1"); err != nil || v != "-1" {
+		t.Fatalf("-1: %q %v", v, err)
+	}
+	if _, err := NormalizeRule("maximumSupply", "-2"); err == nil {
+		t.Fatal("-2 aceito")
+	}
+	if _, err := NormalizeRule("initialSupply", "-1"); err == nil {
+		t.Fatal("-1 aceito nos pontos iniciais")
+	}
+	game, engine := ApplyRules("", "", map[string]string{"maximumSupply": "-1", "initialSupply": "100"})
+	if got := ReadRules(game, engine); got["maximumSupply"] != "-1" || got["initialSupply"] != "100" {
+		t.Fatalf("lido de volta: %v\n%s", got, game)
+	}
+}

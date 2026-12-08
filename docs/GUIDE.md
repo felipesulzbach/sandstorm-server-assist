@@ -56,8 +56,8 @@ Open **Server**. The tabs are:
   MapCycle.txt file stays one scenario per line; **Edit as text** is still there for anything else.
   A new server starts with the default rotation of the game maps, in the mode of the start map; **Use the default
   rotation** fills it again at any time. Only mods of the server's mod.io account are listed.
-- **Game rules:** bots and difficulty, timers, friendly fire, chat and voice, votes and more. Leave it off to keep
-  the files as they are.
+- **Game rules:** bots and difficulty, timers, friendly fire, chat and voice, votes, each game mode and the
+  options of some mutators. Leave it off to keep the files as they are.
   If the server already sets rules, the tab offers **Use the server rules**.
 - **Administrators:** the SteamID64 of each admin (the guide shows how to find it).
 - **Passwords & tokens:** join password, RCON password, Steam game server token (GSLT) and GameStats token. They are

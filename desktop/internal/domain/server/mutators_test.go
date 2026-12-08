@@ -59,3 +59,27 @@ func TestCheckMutatorConflicts(t *testing.T) {
 		}
 	}
 }
+
+// Mutators fora do guia, achados nos arquivos do jogo (ADR-049): entram marcados, depois dos do guia.
+func TestGameMutators(t *testing.T) {
+	// Strike está nos .pak e não no guia; os outros já estão no catálogo (Fully Loaded entrou com o guia de 08/12/2026).
+	got := GameMutators([]string{"Strike", "allyoucaneat", "FullyLoaded", "bad name", "Strike", "NewRPGOnly"})
+	if len(got) != len(Mutators)+2 {
+		t.Fatalf("%d mutators", len(got))
+	}
+	extra := got[len(Mutators):]
+	if extra[0].ID != "NewRPGOnly" || extra[0].Label != "New RPG Only" || !extra[0].Undocumented {
+		t.Fatalf("%+v", extra[0])
+	}
+	if extra[1].ID != "Strike" || extra[1].Label != "Strike" || extra[1].Conflicts == nil {
+		t.Fatalf("%+v", extra[1])
+	}
+	if len(Mutators) != 44 {
+		t.Fatalf("catálogo do guia: %d", len(Mutators))
+	}
+	for _, m := range got[:len(Mutators)] {
+		if m.Undocumented {
+			t.Fatalf("do guia marcado: %s", m.ID)
+		}
+	}
+}
