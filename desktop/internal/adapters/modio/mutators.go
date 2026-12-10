@@ -106,6 +106,72 @@ func Scenarios(root string) []ModScenario {
 	return out
 }
 
+// Por que um mod de mutator ainda não está na lista de mutators (ADR-050).
+const (
+	// PendingOtherAccount: só outra conta do mod.io está inscrita (a de jogador, no jogo deste PC).
+	PendingOtherAccount = "otherAccount"
+	// PendingNotDownloaded: a conta do servidor está inscrita, mas o servidor ainda não baixou o mod.
+	PendingNotDownloaded = "notDownloaded"
+	// PendingNoServerAccount: o servidor ainda não tem conta do mod.io autorizada.
+	PendingNoServerAccount = "noServerAccount"
+)
+
+// PendingMutator é um mod de mutator (tag "Mutator" no mod.io) que o servidor ainda não pode usar.
+type PendingMutator struct {
+	ModID   int    `json:"modId"`
+	ModName string `json:"modName"`
+	Reason  string `json:"reason"`
+}
+
+// PendingMutators lista os mods de mutator que não aparecem em Mutators, com o motivo (ADR-050). all é o state.json
+// inteiro (jogo e servidor), serverID a conta do servidor (0: não autorizado) e subscribed as inscrições da conta do
+// servidor lidas do mod.io (pode ser vazia: só existe depois de "Atualizar" na aba Mods).
+func PendingMutators(all []Installed, serverID int, subscribed []Mod) []PendingMutator {
+	byID := map[int]*PendingMutator{}
+	var order []int
+	set := func(id int, name, reason string) {
+		if p, ok := byID[id]; ok {
+			if reason == PendingNotDownloaded { // a conta do servidor está inscrita: é o que importa
+				p.Reason = reason
+			}
+			return
+		}
+		byID[id] = &PendingMutator{ModID: id, ModName: name, Reason: reason}
+		order = append(order, id)
+	}
+	ready := map[int]bool{}
+	onServer := map[int]bool{}
+	for _, m := range ForServer(all, serverID) {
+		onServer[m.ID] = true
+		if m.State == StateInstalled {
+			ready[m.ID] = true
+		} else if hasTag(m.Tags, "Mutator") {
+			set(m.ID, m.Name, PendingNotDownloaded)
+		}
+	}
+	for _, m := range all {
+		if onServer[m.ID] || !hasTag(m.Tags, "Mutator") {
+			continue
+		}
+		if serverID == 0 {
+			set(m.ID, m.Name, PendingNoServerAccount)
+		} else {
+			set(m.ID, m.Name, PendingOtherAccount)
+		}
+	}
+	for _, m := range subscribed {
+		if m.Mutator && !ready[m.ID] {
+			set(m.ID, m.Name, PendingNotDownloaded)
+		}
+	}
+	out := make([]PendingMutator, 0, len(order))
+	for _, id := range order {
+		out = append(out, *byID[id])
+	}
+	sort.Slice(out, func(i, j int) bool { return strings.ToLower(out[i].ModName) < strings.ToLower(out[j].ModName) })
+	return out
+}
+
 func hasTag(tags []string, tag string) bool {
 	for _, t := range tags {
 		if strings.EqualFold(t, tag) {

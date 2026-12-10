@@ -697,3 +697,20 @@ one, the older one says so.
   - Left out on purpose: internal asset paths (`StartingItems`, `*WaveConfigAssetPath`, Hot Potato's grenade
     classes), the `Activity*` fields and `RestrictedVoiceoversPerGM`, and Arm's Race options, whose section the guide
     does not give.
+
+## ADR-050 · Mutator mods the server cannot use yet
+
+- **Context:** a community user could not add mutators of mods they had subscribed to. The mutator list only shows
+  mods that the server's mod.io account is subscribed to (ADR-043) and that are already on disk (ADR-023), and said
+  nothing about the others. On the maintainer's PC, five mutator mods subscribed by the player account in the game
+  were missing from the list without a word.
+- **Decision:**
+  - `modio.PendingMutators` lists the mods with the "Mutator" tag that the server cannot use yet, with a reason:
+    `otherAccount` (only another mod.io account is subscribed in `state.json`, usually the player's), `notDownloaded`
+    (the server account is subscribed, in `state.json` or in the last subscription list read on the Mods page, but
+    the mod is not installed) or `noServerAccount` (the server is not authorized yet). `notDownloaded` wins over
+    `otherAccount`.
+  - `ServerAPI.PendingModMutators` uses the cached subscription list, so opening the Server page makes no internet
+    request.
+  - The picker shows them below the mod mutators, without a checkbox (the server would not load them), with what to
+    do: subscribe with the server's account, download on the Mods page, or authorize the server.

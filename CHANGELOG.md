@@ -3,6 +3,15 @@
 All notable changes to Sandstorm Server Assist. Versions follow `MAJOR.MINOR.PATCH`. The GitHub release notes of
 each version come from its section here (`npm run release:publish`).
 
+## [0.3.5] - 2026-12-09
+
+### Fixed
+
+- **Subscribed mutator mods missing from the mutator list without a reason.** In Server › Maps, a mutator mod the
+  server cannot use yet now shows below the mod mutators with what to do: it was subscribed with your player
+  account in the game (the server only loads the mods of its own mod.io account), it is not downloaded yet, or the
+  server has no mod.io account yet.
+
 ## [0.3.4] - 2026-12-08
 
 ### Changed

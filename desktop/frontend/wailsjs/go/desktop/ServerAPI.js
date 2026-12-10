@@ -62,6 +62,10 @@ export function Mods() {
   return window['go']['desktop']['ServerAPI']['Mods']();
 }
 
+export function PendingModMutators() {
+  return window['go']['desktop']['ServerAPI']['PendingModMutators']();
+}
+
 export function Players() {
   return window['go']['desktop']['ServerAPI']['Players']();
 }

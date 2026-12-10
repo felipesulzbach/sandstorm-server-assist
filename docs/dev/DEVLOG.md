@@ -258,6 +258,15 @@ Short notes of each development session, newest last. They help a new session pi
   fixed versions, minimatch reached 11 and the old GHSA-g3hv-75wg-m249 allowlist entry was removed.
 - Published on 2026-12-08 as `v0.3.4` on GitHub only (bridge skipped, as in 0.3.0 to 0.3.3).
 
+## 2026-12-09 · 0.3.5: mutator mods the server cannot use yet
+
+- A community user could not add mutators of mods they had subscribed to. A read-only look at this PC's mod.io
+  folder showed why: the list only has mods of the server's account already on disk, and five mutator mods
+  subscribed by the player account in the game (Tactical Bots, Double Health and others) were left out silently.
+- ADR-050: `modio.PendingMutators` + `ServerAPI.PendingModMutators`; the picker lists them under the mod mutators with
+  the reason (player account, not downloaded, server without mod.io account), without a checkbox.
+- Not verified in the app window yet; not published.
+
 ## Cautions for future sessions
 
 - The maintainer's real server folder has secrets in plain text (`Game.ini`, notes next to the `.bat`) and the mod.io

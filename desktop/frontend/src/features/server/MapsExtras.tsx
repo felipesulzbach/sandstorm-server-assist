@@ -7,6 +7,7 @@ import {
   type ModMutator,
   type ModScenario,
   type Mutator,
+  type PendingMutator,
 } from '../../shared/backend';
 import { matches, SearchBox } from '../../shared/search';
 
@@ -27,6 +28,8 @@ export function MutatorPicker({
   const [mods, setMods] = useState<ModMutator[] | null>(null);
   // Mutators que o servidor recusou no mapa atual (ADR-041), lidos do estado do servidor.
   const [refused, setRefused] = useState<string[]>([]);
+  // Mods de mutator que o servidor ainda não pode usar, com o motivo (ADR-050).
+  const [pending, setPending] = useState<PendingMutator[]>([]);
   const [query, setQuery] = useState('');
 
   useEffect(() => {
@@ -42,6 +45,10 @@ export function MutatorPicker({
       .modMutators()
       .then((l) => setMods(l ?? []))
       .catch(() => setMods([]));
+    backend
+      .pendingModMutators()
+      .then((l) => setPending(l ?? []))
+      .catch(() => {});
   }, []);
 
   const official = new Set(list.map((m) => m.id));
@@ -57,6 +64,12 @@ export function MutatorPicker({
   // Busca pelo nome, pela chave do jogo e pela descrição (só esconde da lista; os marcados continuam marcados).
   const modsShown = (mods ?? []).filter((m) => matches(query, m.id, m.modName));
   const missingShown = missing.filter((id) => matches(query, id));
+  const pendingShown = pending.filter((p) => matches(query, p.modName));
+  // Um aviso por motivo, com os nomes dos mods (o texto é longo para repetir em cada mod).
+  const pendingByReason = [...new Set(pendingShown.map((p) => p.reason))].map((reason) => ({
+    reason,
+    names: pendingShown.filter((p) => p.reason === reason).map((p) => p.modName),
+  }));
   // Do guia oficial, e os que só existem nos arquivos do jogo instalado (sem descrição, ADR-049).
   const hintOf = (m: Mutator) =>
     m.undocumented ? t('server.mutatorsUndocumentedHint') : t(`mutators.${m.id}`);
@@ -118,7 +131,7 @@ export function MutatorPicker({
         placeholder={t('server.mutatorsSearchPlaceholder')}
       />
       <div className="mutators__scroll">
-        {(!searching || modsShown.length + missingShown.length > 0) && (
+        {(!searching || modsShown.length + missingShown.length + pendingShown.length > 0) && (
           <>
             <p className="mutators__group">{t('server.mutatorsMods')}</p>
             <div className="mutators__grid">
@@ -129,9 +142,24 @@ export function MutatorPicker({
             </div>
           </>
         )}
-        {!searching && mods && mods.length === 0 && missing.length === 0 && (
-          <p className="hint">{t('server.mutatorsNoMods')}</p>
+        {pendingShown.length > 0 && (
+          <div className="mutators__pending">
+            <p className="hint">{t('server.mutatorsPendingTitle')}</p>
+            <ul>
+              {pendingByReason.map((g) => (
+                <li key={g.reason}>
+                  <strong>{g.names.join(', ')}</strong>
+                  <span className="field__hint">{t(`server.mutatorsPending.${g.reason}`)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
+        {!searching &&
+          mods &&
+          mods.length === 0 &&
+          missing.length === 0 &&
+          pending.length === 0 && <p className="hint">{t('server.mutatorsNoMods')}</p>}
         {gameShown.length > 0 && (
           <>
             <p className="mutators__group">{t('server.mutatorsGame')}</p>

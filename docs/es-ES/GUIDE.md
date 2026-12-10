@@ -52,6 +52,9 @@ Abre **Servidor**. Las pestañas son:
 - **Mapas:** mapa inicial, mapa del mod (el mapa que abre el servidor tras cargar los mods), rotación de mapas, día o
   noche y mutators (la app encuentra los mutators de tus mods instalados).
   Si el servidor rechaza un mutator, el Panel y esta lista dicen cuál.
+  Un mod de mutator que el servidor aún no puede usar aparece debajo de los mutators de los mods con el motivo:
+  suscrito con tu cuenta de jugador (el servidor solo carga los mods de su propia cuenta de mod.io) o aún no
+  descargado.
   Los mutators del juego que cambian el mismo ajuste (como All You Can Eat y Strapped, ambos en los
   puntos de suministro iniciales) se anulan, así que mientras uno esté marcado los demás quedan desactivados.
   La rotación de mapas aparece por mapa: **Añadir mapa** elige un mapa del juego o de un mod y sus

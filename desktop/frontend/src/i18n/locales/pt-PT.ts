@@ -282,6 +282,15 @@ export const ptPT: Messages = {
     mutatorsMissing: 'Nenhum mod instalado tem este mutator: o servidor não o vai carregar.',
     mutatorsNoMods:
       'Nenhum mutator nos mods instalados. Subscreva um mod de mutator no mod.io e inicie o servidor uma vez para o baixar.',
+    mutatorsPendingTitle: 'Mods de mutator que o servidor ainda não pode usar:',
+    mutatorsPending: {
+      otherAccount:
+        'Subscrito com outra conta do mod.io (provavelmente a sua conta de jogador, no jogo), não com a do servidor. O servidor só carrega os mods da própria conta: entre no mod.io com o e-mail que autorizou na página Mods e subscreva lá.',
+      notDownloaded:
+        'Subscrito pelo servidor, mas ainda não transferido. Transfira-o na página Mods ("Transferir agora") ou inicie o servidor uma vez; depois aparece aqui.',
+      noServerAccount:
+        'O servidor ainda não tem conta do mod.io. Autorize-a na página Mods e depois subscreva este mod com essa conta.',
+    },
     mutatorsUndocumented: 'Do jogo, sem documentação',
     mutatorsUndocumentedHint:
       'Está nos ficheiros do jogo, mas não no guia oficial, por isso a aplicação não sabe o que faz. Teste antes.',

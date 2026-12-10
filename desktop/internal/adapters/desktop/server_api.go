@@ -342,6 +342,20 @@ func (s *ServerAPI) Mods() ModsView {
 	return v
 }
 
+// PendingModMutators lista os mods de mutator que ainda não estão na lista de mutators, com o motivo (ADR-050): só
+// inscritos na conta de jogador, ainda não baixados pelo servidor ou servidor sem conta do mod.io. Usa a última
+// lista de inscrições lida na aba Mods (sem pedir à internet).
+func (s *ServerAPI) PendingModMutators() []modio.PendingMutator {
+	all, err := modio.ReadInstalled(modio.RootDir())
+	if err != nil {
+		all = nil
+	}
+	s.mu.Lock()
+	subs := append([]modio.Mod(nil), s.subscribed...)
+	s.mu.Unlock()
+	return modio.PendingMutators(all, modio.ServerUserID(), subs)
+}
+
 // DeleteMod apaga um mod baixado (pasta e registro do mod.io) para o servidor baixar de novo (ADR-037).
 // redownload=true inicia o servidor logo depois; com o servidor rodando, ele para, apaga e volta.
 func (s *ServerAPI) DeleteMod(id int, redownload bool) error {

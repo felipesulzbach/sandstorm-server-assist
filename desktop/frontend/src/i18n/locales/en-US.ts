@@ -281,6 +281,15 @@ export const enUS = {
     mutatorsMissing: 'No installed mod has this mutator: the server will not load it.',
     mutatorsNoMods:
       'No mutator in the installed mods. Subscribe to a mutator mod on mod.io and start the server once to download it.',
+    mutatorsPendingTitle: 'Mutator mods the server cannot use yet:',
+    mutatorsPending: {
+      otherAccount:
+        'Subscribed with another mod.io account (probably your player account, in the game), not the server’s. The server only loads the mods of its own account: sign in on mod.io with the e-mail you authorized on the Mods page and subscribe there.',
+      notDownloaded:
+        'Subscribed by the server, but not downloaded yet. Download it on the Mods page ("Download now") or start the server once; then it shows up here.',
+      noServerAccount:
+        'The server has no mod.io account yet. Authorize it on the Mods page, then subscribe to this mod with that account.',
+    },
     mutatorsUndocumented: 'From the game, not documented',
     mutatorsUndocumentedHint:
       'It is in the game files but not in the official guide, so the app does not know what it does. Test it first.',

@@ -1927,6 +1927,27 @@ code {
 .mutators__item--missing .field__hint {
   color: var(--warn);
 }
+.mutators__pending {
+  margin: 10px 0 4px;
+}
+.mutators__pending ul {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mutators__pending li {
+  display: grid;
+  gap: 2px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--warn);
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+.mutators__pending + .mutators__group {
+  margin-top: 12px;
+}
 .cycle {
   display: grid;
   gap: 8px;

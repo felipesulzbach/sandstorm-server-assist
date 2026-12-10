@@ -1,6 +1,6 @@
 # Roadmap
 
-> Living document, updated at each step. Last update: 2026-12-08 (0.3.4 published).
+> Living document, updated at each step. Last update: 2026-12-09 (0.3.5: mutator mods not ready yet, not published).
 > See also: [Architecture](../ARCHITECTURE.md) · [Decisions](../DECISIONS.md) · [Dev log](DEVLOG.md) ·
 > [Releasing](../RELEASING.md)
 
@@ -34,6 +34,7 @@
 | 33. Server rules offered (0.2.2)     | Game rules tab offers the rules the server's Game.ini already sets (ADR-040)                               | ✅ Done |
 | 34. Refused mutators (0.2.2)         | Warn when the server refuses a mutator on the current map, read from its log (ADR-041)                     | ✅ Done |
 | 35. SteamCMD folder (0.2.3)          | Refuse a SteamCMD folder inside the server folder, and the other way around (ADR-042)                      | ✅ Done |
+| 36. Mutator mods not ready (0.3.5)   | Subscribed mutator mods the server cannot use yet listed with the reason (ADR-050)                         | ✅ Done |
 
 Details of each version are in the [dev log](DEVLOG.md) and in the [changelog](../../CHANGELOG.md).
 

@@ -1131,6 +1131,22 @@ export namespace modio {
 	        this.modName = source["modName"];
 	    }
 	}
+	export class PendingMutator {
+	    modId: number;
+	    modName: string;
+	    reason: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new PendingMutator(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.modId = source["modId"];
+	        this.modName = source["modName"];
+	        this.reason = source["reason"];
+	    }
+	}
 	export class Session {
 	    found: boolean;
 	    username: string;

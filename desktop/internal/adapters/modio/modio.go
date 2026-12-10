@@ -33,6 +33,8 @@ type Mod struct {
 	ProfileURL string `json:"profileUrl"`
 	// Size é o tamanho final instalado (filesize_uncompressed).
 	Size int64 `json:"size"`
+	// Mutator: o mod tem a tag "Mutator" no mod.io.
+	Mutator bool `json:"-"`
 }
 
 type apiMod struct {
@@ -54,7 +56,11 @@ func (m apiMod) toMod() Mod {
 	if size == 0 {
 		size = m.Modfile.Filesize
 	}
-	return Mod{ID: m.ID, Name: m.Name, ProfileURL: m.ProfileURL, Size: size}
+	mut := false
+	for _, t := range m.Tags {
+		mut = mut || strings.EqualFold(t.Name, "Mutator")
+	}
+	return Mod{ID: m.ID, Name: m.Name, ProfileURL: m.ProfileURL, Size: size, Mutator: mut}
 }
 
 // Client chama a API.

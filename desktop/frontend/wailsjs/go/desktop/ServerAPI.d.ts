@@ -3,6 +3,7 @@
 import {desktop} from '../models';
 import {netcheck} from '../models';
 import {mapchange} from '../models';
+import {modio} from '../models';
 import {players} from '../models';
 import {server} from '../models';
 import {runner} from '../models';
@@ -36,6 +37,8 @@ export function Kick(arg1:string,arg2:string):Promise<void>;
 export function MapChange():Promise<mapchange.Info>;
 
 export function Mods():Promise<desktop.ModsView>;
+
+export function PendingModMutators():Promise<Array<modio.PendingMutator>>;
 
 export function Players():Promise<players.View>;
 

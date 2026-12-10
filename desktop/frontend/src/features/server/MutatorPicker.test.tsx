@@ -19,6 +19,12 @@ vi.mock('../../shared/backend', () => ({
       ]),
     modMutators: () => Promise.resolve([]),
     status: () => Promise.resolve({ refusedMutators: ['Ultralethal'] }),
+    pendingModMutators: () =>
+      Promise.resolve([
+        { modId: 2947266, modName: 'Faster Reloads', reason: 'otherAccount' },
+        { modId: 119098, modName: 'Tactical Bots', reason: 'otherAccount' },
+        { modId: 144626, modName: 'Double Health', reason: 'notDownloaded' },
+      ]),
   },
 }));
 
@@ -75,6 +81,24 @@ describe('MutatorPicker', () => {
     expect(screen.getByText('Nothing found for "zzz".')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Clear search' }));
     expect(screen.getByText('Strapped', { selector: 'span' })).toBeInTheDocument();
+  });
+
+  // 09/12/2026, comunidade: mutators de mods inscritos não apareciam, sem dizer por quê (ADR-050).
+  it('says why a subscribed mutator mod is not in the list yet', async () => {
+    render(
+      <I18nProvider initial="en-US">
+        <MutatorPicker value={[]} onChange={() => {}} />
+      </I18nProvider>,
+    );
+    expect(await screen.findByText('Mutator mods the server cannot use yet:')).toBeInTheDocument();
+    // Um aviso por motivo, com os mods dele juntos.
+    const bots = screen.getByText('Faster Reloads, Tactical Bots').closest('li')!;
+    expect(within(bots).getByText(/probably your player account/)).toBeInTheDocument();
+    const health = screen.getByText('Double Health').closest('li')!;
+    expect(within(health).getByText(/not downloaded yet/)).toBeInTheDocument();
+    // Não é um mutator para marcar: o servidor não o carregaria.
+    expect(within(bots).queryByRole('checkbox')).toBeNull();
+    expect(screen.queryByText(/No mutator in the installed mods/)).toBeNull();
   });
 
   it('flags two conflicting mutators kept from an older profile without locking them', async () => {

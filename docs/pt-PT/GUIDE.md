@@ -51,6 +51,9 @@ Abra **Servidor**. Os separadores são:
 - **Mapas:** mapa inicial, mapa do mod (o mapa que o servidor abre depois de carregar os mods), rotação de mapas, dia
   ou noite e mutators (a app encontra os mutators dos mods instalados).
   Se o servidor recusar um mutator, o Painel e esta lista dizem qual.
+  Um mod de mutator que o servidor ainda não pode usar aparece abaixo dos mutators dos mods com o motivo:
+  subscrito com a sua conta de jogador (o servidor só carrega os mods da própria conta do mod.io) ou ainda não
+  transferido.
   Mutators do jogo que mudam o mesmo ajuste (como All You Can Eat e Strapped, ambos nos pontos de
   abastecimento iniciais) anulam-se, por isso enquanto um estiver marcado os outros ficam desligados.
   A rotação de mapas aparece por mapa: **Adicionar mapa** escolhe um mapa do jogo ou de um mod e os
