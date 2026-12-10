@@ -265,7 +265,10 @@ Short notes of each development session, newest last. They help a new session pi
   subscribed by the player account in the game (Tactical Bots, Double Health and others) were left out silently.
 - ADR-050: `modio.PendingMutators` + `ServerAPI.PendingModMutators`; the picker lists them under the mod mutators with
   the reason (player account, not downloaded, server without mod.io account), without a checkbox.
-- Not verified in the app window yet; not published.
+- Checked in the dev app with the maintainer's real data: the six mutator mods of the player account show in one
+  notice. The first version repeated the long text on each mod, so the notices are grouped by reason.
+- Published on 2026-12-09 as `v0.3.5` on GitHub only (bridge skipped, as in 0.3.0 to 0.3.4); installer hash checked
+  after download.
 
 ## Cautions for future sessions
 
