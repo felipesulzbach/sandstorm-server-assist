@@ -1,6 +1,6 @@
 # Guía de uso
 
-[English](../GUIDE.md) · [Português](../pt-PT/GUIDE.md) · **Español** · [Русский](../ru/GUIDE.md) · [Українська](../uk/GUIDE.md)
+[English](../GUIDE.md) · [Português](../pt-PT/GUIDE.md) · **Español** · [Français](../fr-FR/GUIDE.md) · [Русский](../ru/GUIDE.md) · [Українська](../uk/GUIDE.md)
 
 > Traducción de la [guía en inglés](../GUIDE.md). Si hay diferencias, vale la versión en inglés.
 
@@ -80,7 +80,9 @@ ejemplo `AIDifficulty`); el cuadro de búsqueda encuentra la regla por cualquier
 también tiene búsqueda. En la rotación, cada mapa empieza contraído: pulsa su nombre para ver sus modos de juego, o
 **Expandir todos**.
 
-Pulsa **Guardar** después de cambiar una pestaña.
+Pulsa **Guardar** después de cambiar una pestaña. Cambiar de pestaña mantiene los cambios. Mientras haya algo sin
+guardar, una barra al pie de la página deja **Guardar** y **Deshacer** a la vista, y salir de la página, elegir
+otro servidor o cerrar la app pregunta antes: **Seguir editando**, **Salir sin guardar** o **Guardar y salir**.
 
 ## 4. Añadir mods
 
@@ -97,6 +99,9 @@ El servidor descarga los mods a los que está suscrita su cuenta de mod.io.
    mod y su descarga cuando el servidor arranca.
    Los mods aún no descargados aparecen encima de la lista: **Descargar ahora** arranca el servidor (o lo reinicia,
    tras preguntar) para descargarlos.
+   ¿Te suscribiste a más mods después? Pulsa **Buscar mods nuevos**: la app lee de nuevo las suscripciones y los
+   mods nuevos se descargan enseguida (el servidor arranca, o se reinicia tras confirmar). Se puede buscar una vez
+   cada 30 segundos.
 
 Para empezar en un mapa de mod, elígelo en **Servidor › Mapas** (**Nombre del mapa del mod** y
 **Escenario del mapa del mod**).

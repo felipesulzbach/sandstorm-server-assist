@@ -25,7 +25,7 @@ import (
 )
 
 // Languages são os idiomas da tela (ADR-009). O primeiro é o padrão.
-var Languages = []string{"en-US", "pt-PT", "es-ES", "ru", "uk"}
+var Languages = []string{"en-US", "pt-PT", "es-ES", "fr-FR", "ru", "uk"}
 
 // Settings são as preferências do app.
 type Settings struct {

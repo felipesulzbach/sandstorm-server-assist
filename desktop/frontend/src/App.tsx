@@ -14,6 +14,7 @@ import { detectLang, I18nProvider, isLang, useI18n, type Lang } from './i18n';
 import { backend, type AppInfo } from './shared/backend';
 import { ErrorBoundary } from './shared/ErrorBoundary';
 import { TitleBar } from './shared/TitleBar';
+import { UnsavedProvider, useUnsaved } from './shared/unsaved';
 import { useServerStatus } from './shared/hooks';
 import { ServersProvider, useServers } from './shared/servers';
 import { ServerBar } from './shared/ServerBar';
@@ -55,9 +56,11 @@ export function App() {
   if (!lang) return null;
   return (
     <I18nProvider initial={lang}>
-      <ServersProvider>
-        <Scoped />
-      </ServersProvider>
+      <UnsavedProvider>
+        <ServersProvider>
+          <Scoped />
+        </ServersProvider>
+      </UnsavedProvider>
     </I18nProvider>
   );
 }
@@ -79,6 +82,11 @@ function Scoped() {
 
 function Shell({ page, setPage }: { page: PageId; setPage: (p: PageId) => void }) {
   const { t } = useI18n();
+  const { confirm } = useUnsaved();
+  // Sair de uma página com mudanças não salvas pergunta antes (Servidor).
+  const go = (p: PageId) => {
+    if (p !== page) confirm(() => setPage(p));
+  };
   const [info, setInfo] = useState<AppInfo | null>(null);
   const status = useServerStatus();
   const [terms, setTerms] = useTerms();
@@ -97,7 +105,7 @@ function Shell({ page, setPage }: { page: PageId; setPage: (p: PageId) => void }
         className={`nav__item ${page === id ? 'is-active' : ''}`}
         aria-current={page === id ? 'page' : undefined}
         title={t(`nav.${id}`)}
-        onClick={() => setPage(id)}
+        onClick={() => go(id)}
       >
         <Icon size={18} aria-hidden />
         <span className="nav__label">{t(`nav.${id}`)}</span>
@@ -110,7 +118,7 @@ function Shell({ page, setPage }: { page: PageId; setPage: (p: PageId) => void }
 
   return (
     <div className="shell">
-      <TitleBar info={info} onHelp={() => setPage('about')} onInstall={() => setPage('install')} />
+      <TitleBar info={info} onHelp={() => go('about')} onInstall={() => go('install')} />
       <div className="app">
         <aside className="sidebar">
           <nav aria-label={t('nav.label')}>
@@ -122,10 +130,10 @@ function Shell({ page, setPage }: { page: PageId; setPage: (p: PageId) => void }
           </footer>
         </aside>
         <main className="content">
-          <ServerBar go={setPage} />
+          <ServerBar go={go} />
           {/* Erro numa página mostra um aviso nela; o resto do app continua (antes ficava tudo preto). */}
           <ErrorBoundary scope="page" resetKey={page} onHome={() => setPage('dashboard')}>
-            {page === 'dashboard' && <DashboardPage go={setPage} status={status} />}
+            {page === 'dashboard' && <DashboardPage go={go} status={status} />}
             {page === 'install' && <InstallPage status={status} />}
             {page === 'server' && <ServerPage />}
             {page === 'mods' && <ModsPage status={status} />}

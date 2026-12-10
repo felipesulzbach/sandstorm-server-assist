@@ -1,6 +1,6 @@
 # Guia de utilização
 
-[English](../GUIDE.md) · **Português** · [Español](../es-ES/GUIDE.md) · [Русский](../ru/GUIDE.md) · [Українська](../uk/GUIDE.md)
+[English](../GUIDE.md) · **Português** · [Español](../es-ES/GUIDE.md) · [Français](../fr-FR/GUIDE.md) · [Русский](../ru/GUIDE.md) · [Українська](../uk/GUIDE.md)
 
 > Tradução do [guia em inglês](../GUIDE.md). Se houver diferenças, vale a versão em inglês.
 
@@ -78,7 +78,9 @@ exemplo `AIDifficulty`); a caixa de pesquisa encontra a regra por qualquer um do
 tem pesquisa. Na rotação, cada mapa começa recolhido: clique no nome para ver os modos de jogo, ou em **Expandir
 todos**.
 
-Clique em **Guardar** depois de mudar um separador.
+Clique em **Guardar** depois de mudar um separador. Trocar de separador mantém as alterações. Enquanto houver algo
+por guardar, uma barra no fundo da página mantém **Guardar** e **Desfazer** à vista, e sair da página, escolher
+outro servidor ou fechar a app pergunta antes: **Continuar a editar**, **Sair sem guardar** ou **Guardar e sair**.
 
 ## 4. Adicionar mods
 
@@ -95,6 +97,9 @@ O servidor transfere os mods subscritos pela conta do mod.io dele.
    o download dele quando o servidor inicia.
    Os mods ainda não transferidos aparecem acima da lista: **Transferir agora** arranca o servidor (ou reinicia-o,
    depois de perguntar) para os transferir.
+   Subscreveu mais mods depois? Clique em **Procurar mods novos**: a app lê as subscrições de novo e os mods novos
+   são transferidos logo (o servidor arranca, ou reinicia depois de confirmar). Dá para procurar uma vez a cada 30
+   segundos.
 
 Para começar num mapa de mod, escolha-o em **Servidor › Mapas** (**Nome do mapa do mod** e
 **Cenário do mapa do mod**).

@@ -1,6 +1,6 @@
 # Sandstorm Server Assist
 
-**English** · [Português](README.pt-PT.md) · [Español](README.es-ES.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
+**English** · [Português](README.pt-PT.md) · [Español](README.es-ES.md) · [Français](README.fr-FR.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
 
 [![Latest release](https://img.shields.io/github/v/release/felipesulzbach/sandstorm-server-assist)](https://github.com/felipesulzbach/sandstorm-server-assist/releases/latest)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
@@ -46,7 +46,7 @@ Windows 10 or 11 is required. Windows may show a SmartScreen warning because the
 - **Safe secrets and portable backup:** secrets are encrypted by Windows (DPAPI); one password-protected file moves
   everything to another PC.
 - **Feedback:** report a problem or suggest an idea from the app, with the log and an optional screenshot.
-- **5 languages and 5 themes:** English, Português, Español, Русский, Українська.
+- **6 languages and 5 themes:** English, Português, Español, Français, Русский, Українська.
 
 ## Quick start
 
@@ -93,7 +93,7 @@ options. See [architecture](docs/ARCHITECTURE.md), [decisions](docs/DECISIONS.md
 
 ## Translations
 
-The app and these docs are available in 5 languages. Screen texts are in `desktop/frontend/src/i18n/locales/`
+The app and these docs are available in 6 languages. Screen texts are in `desktop/frontend/src/i18n/locales/`
 (`en-US.ts` is the reference). Translations of the README and the guide follow the English files; if they differ,
 the English version is correct. Help with translations is welcome.
 

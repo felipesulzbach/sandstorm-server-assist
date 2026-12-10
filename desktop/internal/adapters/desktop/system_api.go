@@ -80,7 +80,7 @@ func (s *SystemAPI) ProblemLinks(code string) []string { return problems.Links(c
 // Settings devolve as preferências do app.
 func (s *SystemAPI) Settings() config.Settings { return s.a.cfg.Settings() }
 
-// SetLanguage troca o idioma (en-US, pt-PT, es-ES, ru, uk).
+// SetLanguage troca o idioma (en-US, pt-PT, es-ES, fr-FR, ru, uk).
 func (s *SystemAPI) SetLanguage(lang string) (config.Settings, error) {
 	return s.a.cfg.SetLanguage(lang)
 }

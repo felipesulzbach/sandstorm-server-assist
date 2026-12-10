@@ -1,6 +1,6 @@
 # Sandstorm Server Assist
 
-[English](README.md) · **Português** · [Español](README.es-ES.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
+[English](README.md) · **Português** · [Español](README.es-ES.md) · [Français](README.fr-FR.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
 
 [![Última versão](https://img.shields.io/github/v/release/felipesulzbach/sandstorm-server-assist)](https://github.com/felipesulzbach/sandstorm-server-assist/releases/latest)
 [![Licença: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
@@ -49,7 +49,7 @@ código: clique em **Mais informações** › **Executar mesmo assim**. Cada ver
 - **Segredos protegidos e cópia de segurança portátil:** os segredos são cifrados pelo Windows (DPAPI); um único
   ficheiro com palavra-passe leva tudo para outro PC.
 - **Feedback:** relate um problema ou sugira uma ideia a partir da app, com o registo e uma captura opcional.
-- **5 idiomas e 5 temas:** English, Português, Español, Русский, Українська.
+- **6 idiomas e 5 temas:** English, Português, Español, Français, Русский, Українська.
 
 ## Início rápido
 
@@ -98,7 +98,7 @@ opções. A documentação técnica está em inglês: [arquitetura](docs/ARCHITE
 
 ## Traduções
 
-A app e esta documentação existem em 5 idiomas. Os textos dos ecrãs estão em `desktop/frontend/src/i18n/locales/`
+A app e esta documentação existem em 6 idiomas. Os textos dos ecrãs estão em `desktop/frontend/src/i18n/locales/`
 (`en-US.ts` é a referência). As traduções do README e do guia seguem os ficheiros em inglês; se houver diferenças,
 vale a versão em inglês. Ajuda com traduções é bem-vinda.
 

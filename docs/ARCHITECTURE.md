@@ -62,7 +62,7 @@ desktop/internal/
   adapters/ Windows, processes, network, files and the bridge with the screens (desktop)
 desktop/frontend/src/
   features/ one folder per screen (dashboard, install, server, mods, backup, settings, feedback, about...)
-  i18n/     the 5 languages (en-US is the reference)
+  i18n/     the 6 languages (en-US is the reference)
   shared/   bridge with Go (backend.ts), components, hooks, formatting, appearance
 ```
 
@@ -80,4 +80,4 @@ desktop/frontend/src/
   diagnosis), Discord (only the user's webhook). STUN servers are UDP and also fixed.
 - Never delete a user file without confirmation. Config files are written atomically, with a `.bak` copy before the
   first change.
-- Screen texts in 5 languages (ADR-009); Go returns codes and keys, never text.
+- Screen texts in 6 languages (ADR-009, ADR-051); Go returns codes and keys, never text.

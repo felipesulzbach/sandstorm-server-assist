@@ -714,3 +714,49 @@ one, the older one says so.
     request.
   - The picker shows them below the mod mutators, without a checkbox (the server would not load them), with what to
     do: subscribe with the server's account, download on the Mods page, or authorize the server.
+
+## ADR-051 · French
+
+- **Context:** many Insurgency: Sandstorm players are in France, and the app had five languages (ADR-009).
+- **Decision:**
+  - `fr-FR` joins the screen languages, with every key of `en-US.ts` (`npm test` checks). A Windows in any `fr-*`
+    opens the app in French. `config.Languages` (Go) accepts `fr-FR`.
+  - The README and the user guide get `README.fr-FR.md` and `docs/fr-FR/GUIDE.md` (ADR-035), and Français goes in
+    every language bar; `scripts/check-docs.mjs` counts the bar links from its language list.
+  - The installer offers French too (NSIS `MUI_LANGUAGE "French"`).
+  - Game mode and mutator names stay in English, as in the game; "app" is kept, as in the other translations.
+  - `legal.Version` is not bumped: a new translation does not change the terms.
+
+## ADR-052 · Unsaved changes on the Server page
+
+- **Context:** the Server page keeps its form in the page and saves only with **Save**, at the top. On long tabs
+  (Maps, Game rules) the button scrolls out of view, and leaving the page (menu, title bar, server selector, closing
+  the window) unmounted it and threw the changes away without a word. Switching tabs inside the page never lost
+  anything.
+- **Decision:**
+  - While the form differs from the saved profile, a bar sticks to the bottom of the scrolling area with **Undo**
+    and **Save** (the top button stays).
+  - `shared/unsaved.tsx`: a page registers a guard while it has unsaved changes (`useUnsavedGuard`); the app's
+    navigation, the server selector at the top and the title bar's close button go through `confirm`, which asks
+    **Keep editing**, **Leave without saving** or **Save and leave**. If saving fails (an invalid field), the app
+    stays on the page, which shows the error. Without a provider, `confirm` leaves at once.
+  - Not covered: closing with Alt+F4 or from the taskbar, which Windows sends straight to Go.
+
+## ADR-053 · Check for new mods, with limits
+
+- **Context:** the app only learned of new mod.io subscriptions when the server started, or with a small "Read
+  subscriptions from mod.io" button that did not download anything. `DownloadNewMods` restarted the server on every
+  call, even with no new mod and while the server was still starting, and the subscription request had no limit:
+  anyone clicking without stopping (or calling the exposed method from JavaScript) could restart the server again
+  and again or flood mod.io.
+- **Decision:**
+  - **Check for new mods** on the Mods page (`ServerAPI.CheckNewMods`) reads the subscriptions and lists the
+    subscribed mods not on disk. If there are any, the screen asks `DownloadNewMods` at once with the server stopped,
+    or shows the restart confirmation (ADR-038) with it running.
+  - `domain/throttle.Gate`: one action at a time and at most one per interval; a failed action also counts. The
+    subscription list (`app.subs`) is read from mod.io at most once every 30 s (`SubsEvery`); inside the interval
+    the last list comes back without a request. The view carries `nextCheck`, and the button stays off with a
+    countdown.
+  - `modfiles.DownloadNew` returns `started`: with no new mod it does nothing (`false`); while the server is
+    starting, waiting or stopping, or less than 2 minutes (`DownloadEvery`) after the last one, it refuses with
+    `busy`. The limits live in Go, so the screen cannot skip them.

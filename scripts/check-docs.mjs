@@ -1,11 +1,11 @@
 // Checks the translated user docs (ADR-035): each translation of README.md and docs/GUIDE.md must have the same
-// sections and images as the English file, a language bar with all 5 languages, and only local links that exist.
+// sections and images as the English file, a language bar with all the languages, and only local links that exist.
 // Runs in "npm test".
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
-const LANGS = ['pt-PT', 'es-ES', 'ru', 'uk'];
+const LANGS = ['pt-PT', 'es-ES', 'fr-FR', 'ru', 'uk'];
 const SETS = [
   { en: 'README.md', tr: (l) => `README.${l}.md` },
   { en: 'docs/GUIDE.md', tr: (l) => `docs/${l}/GUIDE.md` },
@@ -47,8 +47,10 @@ function checkLanguageBar(file) {
     return;
   }
   const links = [...bar.matchAll(/\]\(([^)]+)\)/g)].length;
-  if (links !== 4)
-    errors.push(`${file}: the language bar should link the 4 other languages (found ${links})`);
+  if (links !== LANGS.length)
+    errors.push(
+      `${file}: the language bar should link the ${LANGS.length} other languages (found ${links})`,
+    );
 }
 
 for (const set of SETS) {

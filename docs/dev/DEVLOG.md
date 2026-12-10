@@ -270,6 +270,33 @@ Short notes of each development session, newest last. They help a new session pi
 - Published on 2026-12-09 as `v0.3.5` on GitHub only (bridge skipped, as in 0.3.0 to 0.3.4); installer hash checked
   after download.
 
+## 2026-12-09 · French (for 0.3.6)
+
+- The maintainer saw many French players and asked for French. ADR-051: `fr-FR` locale (all keys of en-US, `npm
+test` checks), picked by Windows for any `fr-*`; `config.Languages` in Go; `README.fr-FR.md` and
+  `docs/fr-FR/GUIDE.md` with the same sections and images; Français in every language bar; French in the installer.
+- `scripts/check-docs.mjs` now counts the language bar links from its language list instead of a fixed 4.
+- `legal.Version` not bumped: the terms did not change, only a new translation of them.
+
+## 2026-12-09 · Unsaved changes on the Server page (for 0.3.6)
+
+- The maintainer noticed that the Save button scrolls out of view and that leaving the Server page lost the changes
+  without a word. Switching tabs inside the page was always safe (the form lives in the page); leaving the page was
+  not.
+- ADR-052: a save bar sticks to the bottom while something is not saved (Undo, Save), and `shared/unsaved.tsx` asks
+  before leaving the page, switching servers or closing from the title bar. Tests in `unsaved.test.tsx`; the first
+  run caught that "Leave without saving" switched the guard off even if the page stayed open.
+
+## 2026-12-09 · Check for new mods (for 0.3.6)
+
+- The maintainer asked for a button that checks new mod.io subscriptions and downloads them, safe against someone
+  clicking without stopping. Reading the code showed `DownloadNewMods` restarted the server on every call (even
+  with nothing new or while it was still starting) and the subscription request had no limit.
+- ADR-053: `domain/throttle.Gate` (one at a time, at most one per interval); subscriptions moved from `ServerAPI` to
+  `app.subs`, read from mod.io at most every 30 s; `ServerAPI.CheckNewMods`; `modfiles.DownloadNew` returns
+  `started` and refuses while the server is starting or stopping or within 2 minutes of the last one. The Mods page
+  has **Check for new mods** (with a countdown) in place of "Read subscriptions from mod.io".
+
 ## Cautions for future sessions
 
 - The maintainer's real server folder has secrets in plain text (`Game.ini`, notes next to the `.bat`) and the mod.io

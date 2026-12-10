@@ -1,40 +1,43 @@
 # Roadmap
 
-> Living document, updated at each step. Last update: 2026-12-09 (0.3.5 published).
+> Living document, updated at each step. Last update: 2026-12-09 (French ready for 0.3.6).
 > See also: [Architecture](../ARCHITECTURE.md) · [Decisions](../DECISIONS.md) · [Dev log](DEVLOG.md) ·
 > [Releasing](../RELEASING.md)
 
 ## Status
 
-| Phase                                | What it delivers                                                                                           | Status  |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------- | ------- |
-| 0. Foundation                        | Docs, Wails 2 + React, scripts, lint, tests, `security-audit` skill                                        | ✅ Done |
-| 1. Profile, vault and settings       | Profile, DPAPI vault, Server screen with "How to get it?" guides, import an existing server                | ✅ Done |
-| 2. Install with progress             | SteamCMD download (Valve signature checked), install/update/verify with bar, speed and time left           | ✅ Done |
-| 3. Start and follow                  | Command line in Go, start/stop/restart, phases from the log, server started outside the app                | ✅ Done |
-| 4. mod.io                            | Request a code, authorize (back to `none` by itself), API key from the log, mods with progress             | ✅ Done |
-| 5. Errors and logs                   | Error catalog (what/cause/solution + links), log drawer closed by default, filters, mask                   | ✅ Done |
-| 6. Backup and restore                | `.ssbackup` (Argon2id + AES-256-GCM), create, check and restore on another folder or PC                    | ✅ Done |
-| 7. Languages                         | en-US (default), pt-PT, es-ES, ru, uk; a test checks every key                                             | ✅ Done |
-| 8. Public project                    | Apache 2.0, NOTICE, DISCLAIMER, CONTRIBUTING, SECURITY, no personal data in code                           | ✅ Done |
-| 9. Appearance                        | 5 color themes and 4 layout skins (ADR-011)                                                                | ✅ Done |
-| 10. Distribution                     | App icon, portable zip with the legal files                                                                | ✅ Done |
-| 11. Existing server (ADR-013)        | Fill the fields from a configured server (log + ini/txt), ask to keep or overwrite                         | ✅ Done |
-| 12. Installer and updates            | Per-user installer, signed automatic updates, terms and privacy acceptance (ADR-014/015)                   | ✅ Done |
-| 13. Download page                    | Static page on the author's server (ADR-016), now a bridge only                                            | ✅ Done |
-| 14–15. First real use (0.1.1–0.1.2)  | Restart once when new mods leave others out (ADR-017), logs per run and cleanup (ADR-018)                  | ✅ Done |
-| 16–19. Server control (0.1.3)        | Map change by RCON, messages, neutral network texts, game rules, players, automation, Discord, profiles    | ✅ Done |
-| 20–26. Mods and fixes (0.1.4–0.1.10) | Mod mutators and maps, screen error protection, own-server recognition, map change fixes (ADR-023 to 031)  | ✅ Done |
-| 27. Community release (0.2.0)        | GitHub Releases updates, local port diagnosis, Feedback page, English docs in 5 languages (ADR-032 to 035) | ✅ Done |
-| 28. Installation feedback (0.2.1)    | Progress, result and errors next to the button; task shown as soon as it starts; Check SteamCMD (ADR-036)  | ✅ Done |
-| 29. Delete a mod (0.2.1)             | Delete a downloaded mod so the server downloads it again, now or on the next start (ADR-037)               | ✅ Done |
-| 30. Download new mods now (0.2.1)    | Subscribed mods not on disk: start or restart the server to download them (ADR-038)                        | ✅ Done |
-| 31. Mods with problems (0.2.1)       | Conflicts between mods, mod of a crash message, server error names the mod (ADR-039)                       | ✅ Done |
-| 32. Every player listed (0.2.2)      | `listplayers` read as one row of records; players by score, bots folded                                    | ✅ Done |
-| 33. Server rules offered (0.2.2)     | Game rules tab offers the rules the server's Game.ini already sets (ADR-040)                               | ✅ Done |
-| 34. Refused mutators (0.2.2)         | Warn when the server refuses a mutator on the current map, read from its log (ADR-041)                     | ✅ Done |
-| 35. SteamCMD folder (0.2.3)          | Refuse a SteamCMD folder inside the server folder, and the other way around (ADR-042)                      | ✅ Done |
-| 36. Mutator mods not ready (0.3.5)   | Subscribed mutator mods the server cannot use yet listed with the reason (ADR-050)                         | ✅ Done |
+| Phase                                | What it delivers                                                                                             | Status  |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------- |
+| 0. Foundation                        | Docs, Wails 2 + React, scripts, lint, tests, `security-audit` skill                                          | ✅ Done |
+| 1. Profile, vault and settings       | Profile, DPAPI vault, Server screen with "How to get it?" guides, import an existing server                  | ✅ Done |
+| 2. Install with progress             | SteamCMD download (Valve signature checked), install/update/verify with bar, speed and time left             | ✅ Done |
+| 3. Start and follow                  | Command line in Go, start/stop/restart, phases from the log, server started outside the app                  | ✅ Done |
+| 4. mod.io                            | Request a code, authorize (back to `none` by itself), API key from the log, mods with progress               | ✅ Done |
+| 5. Errors and logs                   | Error catalog (what/cause/solution + links), log drawer closed by default, filters, mask                     | ✅ Done |
+| 6. Backup and restore                | `.ssbackup` (Argon2id + AES-256-GCM), create, check and restore on another folder or PC                      | ✅ Done |
+| 7. Languages                         | en-US (default), pt-PT, es-ES, ru, uk; a test checks every key                                               | ✅ Done |
+| 8. Public project                    | Apache 2.0, NOTICE, DISCLAIMER, CONTRIBUTING, SECURITY, no personal data in code                             | ✅ Done |
+| 9. Appearance                        | 5 color themes and 4 layout skins (ADR-011)                                                                  | ✅ Done |
+| 10. Distribution                     | App icon, portable zip with the legal files                                                                  | ✅ Done |
+| 11. Existing server (ADR-013)        | Fill the fields from a configured server (log + ini/txt), ask to keep or overwrite                           | ✅ Done |
+| 12. Installer and updates            | Per-user installer, signed automatic updates, terms and privacy acceptance (ADR-014/015)                     | ✅ Done |
+| 13. Download page                    | Static page on the author's server (ADR-016), now a bridge only                                              | ✅ Done |
+| 14–15. First real use (0.1.1–0.1.2)  | Restart once when new mods leave others out (ADR-017), logs per run and cleanup (ADR-018)                    | ✅ Done |
+| 16–19. Server control (0.1.3)        | Map change by RCON, messages, neutral network texts, game rules, players, automation, Discord, profiles      | ✅ Done |
+| 20–26. Mods and fixes (0.1.4–0.1.10) | Mod mutators and maps, screen error protection, own-server recognition, map change fixes (ADR-023 to 031)    | ✅ Done |
+| 27. Community release (0.2.0)        | GitHub Releases updates, local port diagnosis, Feedback page, English docs in 5 languages (ADR-032 to 035)   | ✅ Done |
+| 28. Installation feedback (0.2.1)    | Progress, result and errors next to the button; task shown as soon as it starts; Check SteamCMD (ADR-036)    | ✅ Done |
+| 29. Delete a mod (0.2.1)             | Delete a downloaded mod so the server downloads it again, now or on the next start (ADR-037)                 | ✅ Done |
+| 30. Download new mods now (0.2.1)    | Subscribed mods not on disk: start or restart the server to download them (ADR-038)                          | ✅ Done |
+| 31. Mods with problems (0.2.1)       | Conflicts between mods, mod of a crash message, server error names the mod (ADR-039)                         | ✅ Done |
+| 32. Every player listed (0.2.2)      | `listplayers` read as one row of records; players by score, bots folded                                      | ✅ Done |
+| 33. Server rules offered (0.2.2)     | Game rules tab offers the rules the server's Game.ini already sets (ADR-040)                                 | ✅ Done |
+| 34. Refused mutators (0.2.2)         | Warn when the server refuses a mutator on the current map, read from its log (ADR-041)                       | ✅ Done |
+| 35. SteamCMD folder (0.2.3)          | Refuse a SteamCMD folder inside the server folder, and the other way around (ADR-042)                        | ✅ Done |
+| 36. Mutator mods not ready (0.3.5)   | Subscribed mutator mods the server cannot use yet listed with the reason (ADR-050)                           | ✅ Done |
+| 37. French (0.3.6)                   | App, installer, README and user guide in French (ADR-051)                                                    | ✅ Done |
+| 38. Unsaved changes (0.3.6)          | Save bar always in view and a warning before leaving the Server page without saving (ADR-052)                | ✅ Done |
+| 39. Check for new mods (0.3.6)       | One button reads mod.io subscriptions and downloads new mods; limits in Go against repeated clicks (ADR-053) | ✅ Done |
 
 Details of each version are in the [dev log](DEVLOG.md) and in the [changelog](../../CHANGELOG.md).
 

@@ -5,6 +5,7 @@ import { backend, windowControls, type AppInfo } from './backend';
 import { useUpdate } from './useUpdate';
 import { useServerUpdate } from './useServerUpdate';
 import { AppIcon } from './AppIcon';
+import { useUnsaved } from './unsaved';
 
 /**
  * Barra de título do app (mesmo modelo do midia-multi-tools e do game-in): a barra inteira arrasta a janela,
@@ -20,6 +21,7 @@ export function TitleBar({
   onInstall: () => void;
 }) {
   const { t, day } = useI18n();
+  const { confirm } = useUnsaved();
   const server = useServerUpdate();
   // Versão e data de lançamento sempre à vista (a de desenvolvimento não tem data).
   const released = info?.released ? day(info.released) : '';
@@ -141,7 +143,7 @@ export function TitleBar({
           className="titlebar__win titlebar__win--close"
           title={t('titlebar.close')}
           aria-label={t('titlebar.close')}
-          onClick={windowControls.close}
+          onClick={() => confirm(windowControls.close)}
         >
           <svg viewBox="0 0 10 10" aria-hidden="true">
             <path d="M0 0l10 10M10 0L0 10" />

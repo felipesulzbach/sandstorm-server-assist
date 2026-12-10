@@ -4,6 +4,7 @@ import { useI18n } from '../i18n';
 import { ErrorCard } from './components';
 import { useAction } from './hooks';
 import { useServers } from './servers';
+import { useUnsaved } from './unsaved';
 
 /**
  * Seletor do servidor no topo (ADR-048): só aparece com mais de um servidor. As telas Painel, Servidor, Mods e Logs
@@ -12,6 +13,7 @@ import { useServers } from './servers';
 export function ServerBar({ go }: { go: (p: PageId) => void }) {
   const { t } = useI18n();
   const { list, selected, select } = useServers();
+  const { confirm } = useUnsaved();
   const action = useAction();
   if (list.length < 2) return null;
   return (
@@ -23,7 +25,11 @@ export function ServerBar({ go }: { go: (p: PageId) => void }) {
           className="select"
           value={selected}
           disabled={action.busy}
-          onChange={(e) => action.run(() => select(e.target.value))}
+          onChange={(e) => {
+            // Trocar de servidor remonta as telas: mudanças não salvas perguntam antes.
+            const id = e.target.value;
+            confirm(() => action.run(() => select(id)));
+          }}
         >
           {list.map((s) => (
             <option key={s.id} value={s.id}>

@@ -3,9 +3,6 @@ package desktop
 import (
 	"context"
 	"fmt"
-	"sort"
-	"strings"
-	"sync"
 	"time"
 
 	"sandstorm-server-assist/desktop/internal/adapters/fsx"
@@ -22,11 +19,7 @@ import (
 
 // ServerAPI: iniciar, parar, autorizar no mod.io e lista de mods (evento "server:status").
 type ServerAPI struct {
-	a  *app
-	mu sync.Mutex
-	// subscribed é a última lista de inscrições lida do mod.io.
-	subscribed   []modio.Mod
-	subscribedAt time.Time
+	a *app
 }
 
 // Status devolve o estado do servidor escolhido.
@@ -267,6 +260,8 @@ type ModsView struct {
 	Root         string    `json:"root"`
 	Mods         []ModRow  `json:"mods"`
 	SubscribedAt time.Time `json:"subscribedAt"`
+	// NextCheck: antes disso, procurar de novo devolve a última lista lida (ADR-053).
+	NextCheck time.Time `json:"nextCheck"`
 }
 
 // ModRow junta o que está instalado, o que está inscrito e o que acontece agora no servidor.
@@ -284,63 +279,7 @@ type ModRow struct {
 }
 
 // Mods monta a lista de mods.
-func (s *ServerAPI) Mods() ModsView {
-	root := modio.RootDir()
-	v := ModsView{Session: modioSession(), Root: root}
-	sec, _ := s.a.cfg.SecretsState()
-	v.HasAPIKey, v.HasEmail = sec["modioApiKey"], sec["modioEmail"]
-	v.GameKey = modio.GameAPIKey(s.a.cfg.Profile().ServerDir) != ""
-	rows := map[int]*ModRow{}
-	get := func(id int) *ModRow {
-		if r, ok := rows[id]; ok {
-			return r
-		}
-		r := &ModRow{ID: id}
-		rows[id] = r
-		return r
-	}
-	if inst, err := modio.ServerInstalled(root); err == nil {
-		for _, m := range inst {
-			r := get(m.ID)
-			r.Name, r.Size, r.Installed, r.OnDisk = m.Name, m.Size, true, m.SizeOnDisk
-		}
-	}
-	s.mu.Lock()
-	v.SubscribedAt = s.subscribedAt
-	for _, m := range s.subscribed {
-		r := get(m.ID)
-		r.Subscribed = true
-		if r.Name == "" {
-			r.Name = m.Name
-		}
-		if r.Size == 0 {
-			r.Size = m.Size
-		}
-	}
-	s.mu.Unlock()
-	for _, m := range s.a.sel().runner.Status().Mods {
-		r := get(m.ID)
-		r.Live, r.Done = m.State, m.Done
-		if r.Name == "" {
-			r.Name = m.Name
-		}
-		if m.Total > 0 {
-			r.Size = m.Total
-		}
-	}
-	for _, r := range rows {
-		// Desinstalado pelo servidor nesta partida e sem arquivos: some da lista.
-		if r.Live == "removed" && !r.Installed {
-			continue
-		}
-		if r.Name == "" {
-			r.Name = fmt.Sprintf("#%d", r.ID)
-		}
-		v.Mods = append(v.Mods, *r)
-	}
-	sort.Slice(v.Mods, func(i, j int) bool { return strings.ToLower(v.Mods[i].Name) < strings.ToLower(v.Mods[j].Name) })
-	return v
-}
+func (s *ServerAPI) Mods() ModsView { return s.a.modsView() }
 
 // PendingModMutators lista os mods de mutator que ainda não estão na lista de mutators, com o motivo (ADR-050): só
 // inscritos na conta de jogador, ainda não baixados pelo servidor ou servidor sem conta do mod.io. Usa a última
@@ -350,9 +289,7 @@ func (s *ServerAPI) PendingModMutators() []modio.PendingMutator {
 	if err != nil {
 		all = nil
 	}
-	s.mu.Lock()
-	subs := append([]modio.Mod(nil), s.subscribed...)
-	s.mu.Unlock()
+	subs, _ := s.a.subs.get()
 	return modio.PendingMutators(all, modio.ServerUserID(), subs)
 }
 
@@ -364,32 +301,46 @@ func (s *ServerAPI) DeleteMod(id int, redownload bool) error {
 
 // DownloadNewMods faz o servidor baixar os mods inscritos que ainda não estão no disco: inicia o servidor, ou
 // reinicia se ele está rodando (ADR-038).
-func (s *ServerAPI) DownloadNewMods() error { return s.a.modNew.DownloadNew() }
+// started=false: não havia mod novo para baixar. Recusa com Busy se o servidor está iniciando ou parando, ou se o
+// último foi há menos de 2 minutos (ADR-053).
+func (s *ServerAPI) DownloadNewMods() (started bool, err error) { return s.a.modNew.DownloadNew() }
 
 // ClearModio apaga, para começar do zero, os mods baixados (mods) e a autorização do servidor no mod.io (session).
 // Servidor parado (ADR-047).
 func (s *ServerAPI) ClearModio(mods, session bool) error { return s.a.modFiles.Clear(mods, session) }
 
-// RefreshSubscriptions lê do mod.io as inscrições da conta do servidor (usa a sessão do user.json).
+// RefreshSubscriptions lê do mod.io as inscrições da conta do servidor (usa a sessão do user.json). No máximo uma
+// consulta a cada 30 s (ADR-053): dentro do intervalo devolve a última lista lida.
 func (s *ServerAPI) RefreshSubscriptions() (ModsView, error) {
-	uf, err := modio.UserFile()
+	_, err := s.a.subs.refresh()
+	return s.Mods(), err
+}
+
+// NewModsCheck é o resultado de "Procurar mods novos" (ADR-053).
+type NewModsCheck struct {
+	View ModsView `json:"view"`
+	// Fresh: a lista veio agora do mod.io; false: dentro do intervalo, é a última lida.
+	Fresh bool `json:"fresh"`
+	// New são os nomes dos mods inscritos que ainda não estão no disco.
+	New []string `json:"new"`
+}
+
+// CheckNewMods lê as inscrições do mod.io (no máximo uma vez a cada 30 s) e diz quais mods inscritos faltam no
+// disco. Quem baixa é DownloadNewMods, que a tela chama em seguida (com confirmação se o servidor está ligado).
+func (s *ServerAPI) CheckNewMods() (NewModsCheck, error) {
+	fresh, err := s.a.subs.refresh()
+	v := s.Mods()
+	c := NewModsCheck{View: v, Fresh: fresh, New: []string{}}
 	if err != nil {
-		return s.Mods(), problems.Wrap(problems.ModioNotAuthorized, err)
+		return c, err
 	}
-	sess, token, _ := modio.ReadSession(uf)
-	if !sess.Valid || token == "" {
-		return s.Mods(), problems.New(problems.ModioNotAuthorized, "")
+	for _, r := range newMods(v.Mods) {
+		c.New = append(c.New, r.Name)
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-	defer cancel()
-	list, err := modio.New().Subscribed(ctx, token)
-	if err != nil {
-		return s.Mods(), err
+	if fresh {
+		s.a.sel().log.Add("app", fmt.Sprintf("mod.io: subscriptions checked, %d new mod(s) to download", len(c.New)), "info")
 	}
-	s.mu.Lock()
-	s.subscribed, s.subscribedAt = list, time.Now()
-	s.mu.Unlock()
-	return s.Mods(), nil
+	return c, nil
 }
 
 // RequestCode pede o código de autorização para o e-mail guardado no cofre.

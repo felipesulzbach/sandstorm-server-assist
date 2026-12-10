@@ -20,6 +20,8 @@ export function CheckCrash(arg1:string):Promise<desktop.CrashCheck>;
 
 export function CheckMods():Promise<desktop.ModCheck>;
 
+export function CheckNewMods():Promise<desktop.NewModsCheck>;
+
 export function CheckPorts():Promise<netcheck.Result>;
 
 export function ClearModio(arg1:boolean,arg2:boolean):Promise<void>;
@@ -30,7 +32,7 @@ export function DeleteMod(arg1:number,arg2:boolean):Promise<void>;
 
 export function DetectAPIKey():Promise<boolean>;
 
-export function DownloadNewMods():Promise<void>;
+export function DownloadNewMods():Promise<boolean>;
 
 export function Kick(arg1:string,arg2:string):Promise<void>;
 

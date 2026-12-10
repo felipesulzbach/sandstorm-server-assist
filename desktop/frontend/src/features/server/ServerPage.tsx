@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Plus, RotateCcw, Save, ServerCog, Trash2 } from 'lucide-react';
+import { Plus, RotateCcw, Save, ServerCog, Trash2, TriangleAlert, Undo2 } from 'lucide-react';
 import { useI18n } from '../../i18n';
 import {
   backend,
@@ -10,6 +10,7 @@ import {
 } from '../../shared/backend';
 import { ErrorCard, Field, Guide, PageHead, SecretField } from '../../shared/components';
 import { useAction } from '../../shared/hooks';
+import { useUnsavedGuard } from '../../shared/unsaved';
 import { fieldError, toAppError } from '../../shared/problem';
 import { useExistingSync } from '../sync/ExistingSync';
 import { FreshStart } from '../fresh/FreshStart';
@@ -50,6 +51,7 @@ export function ServerPage() {
   const [okAt, setOkAt] = useState(0);
   const [syncedAt, setSyncedAt] = useState(0);
   const [conflicts, setConflicts] = useState<PortConflict[]>([]);
+  const [undone, setUndone] = useState(0); // remonta as abas ao desfazer (campos com texto próprio)
   const action = useAction();
   const sync = useExistingSync((r) => {
     setSaved(r.profile);
@@ -78,6 +80,19 @@ export function ServerPage() {
   }, [saved]);
 
   const dirty = useMemo(() => JSON.stringify(saved) !== JSON.stringify(form), [saved, form]);
+
+  const save = async () => {
+    const p = await action.run(() => backend.saveProfile(form!));
+    if (p) {
+      setSaved(p);
+      setForm(p);
+      setOkAt(Date.now());
+    }
+    return p;
+  };
+  // Sair da página (menu, outro servidor, fechar a janela) com mudanças não salvas pergunta antes.
+  useUnsavedGuard(dirty, async () => !!(await save()));
+
   if (!form) return null;
 
   const patch = (p: Partial<Profile>) => setForm((f) => ({ ...f!, ...p }) as Profile);
@@ -89,16 +104,6 @@ export function ServerPage() {
   const err = (f: string) => {
     const e = fieldError(action.error, f);
     return e?.msg ? t(e.msg, withLabels(e.params)) : null;
-  };
-
-  const save = async () => {
-    const p = await action.run(() => backend.saveProfile(form));
-    if (p) {
-      setSaved(p);
-      setForm(p);
-      setOkAt(Date.now());
-    }
-    return p;
   };
 
   // O que o usuário digitou e ainda não salvou também conta como "meu" na comparação: salva antes.
@@ -232,7 +237,7 @@ export function ServerPage() {
         ))}
       </div>
 
-      <section className="card">
+      <section className="card" key={undone}>
         {tab === 'general' && (
           <div className="form">
             <Field
@@ -489,6 +494,34 @@ export function ServerPage() {
         )}
       </section>
       <p className="hint">{t('common.appliesNextStart')}</p>
+
+      {/* Fica sempre à vista no rodapé enquanto há mudanças: o Guardar do topo some ao rolar a página. */}
+      {dirty && (
+        <div className="savebar" role="region" aria-label={t('common.unsaved')}>
+          <TriangleAlert size={16} aria-hidden className="savebar__icon" />
+          <span className="savebar__text">
+            <strong>{t('common.unsaved')}</strong>
+            <span className="hint">{t('unsaved.barHint')}</span>
+          </span>
+          <button
+            type="button"
+            className="btn btn--ghost"
+            disabled={action.busy}
+            onClick={() => {
+              setForm(saved);
+              setUndone((n) => n + 1);
+              action.setError(null);
+            }}
+          >
+            <Undo2 size={16} aria-hidden />
+            {t('unsaved.undo')}
+          </button>
+          <button type="button" className="btn btn--primary" disabled={action.busy} onClick={save}>
+            <Save size={16} aria-hidden />
+            {t('common.save')}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

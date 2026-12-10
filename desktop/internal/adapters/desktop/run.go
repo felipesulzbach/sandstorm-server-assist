@@ -56,6 +56,8 @@ type app struct {
 	// reiniciando só o servidor escolhido (ADR-038).
 	modFiles *modfiles.Service
 	modNew   *modfiles.Service
+	// subs é a última lista de inscrições do servidor no mod.io, lida no máximo a cada 30 s (ADR-053).
+	subs *subscriptions
 	// scenarios guarda os cenários que existem (jogo base e mods instalados) para conferir a rotação (ADR-030).
 	scenarios *scenarioCache
 	// srvCheck guarda a versão publicada do servidor dedicado (aviso na barra de título).
@@ -136,7 +138,7 @@ func newApp() *app {
 	}
 	cfg := config.Open(path, store)
 	a := &app{cfg: cfg, cfgPath: path, servers: &fleet{byID: map[string]*srv{}}, mods: &modCache{},
-		scenarios: &scenarioCache{}}
+		scenarios: &scenarioCache{}, subs: newSubscriptions()}
 	a.install = installer.New(fanLog{a})
 	a.updates = newUpdater()
 	a.all()
@@ -157,6 +159,9 @@ func (a *app) modDeps(fleet bool) modfiles.Deps {
 		Log:       logf,
 	}
 	if !fleet {
+		// Baixar mods novos (ADR-038): só com mod novo e fora das fases de iniciar e parar (ADR-053).
+		d.Pending = func() int { return len(newMods(a.modsView().Mods)) }
+		d.Transitioning = a.transitioning
 		d.Running = func() bool { return len(a.sel().runner.Status().PIDs) > 0 }
 		d.StopAndWait = func() error { return a.sel().runner.StopAndWait() }
 		d.Start = func() error { return a.sel().runner.Start() }

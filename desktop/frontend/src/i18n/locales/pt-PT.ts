@@ -57,6 +57,15 @@ export const ptPT: Messages = {
     unsaved: 'Alterações por guardar',
     appliesNextStart: 'As alterações aplicam-se no próximo arranque do servidor.',
   },
+  unsaved: {
+    title: 'Alterações por guardar',
+    text: 'Mudou definições na página Servidor e não as guardou. Se sair agora, as alterações perdem-se.',
+    stay: 'Continuar a editar',
+    discard: 'Sair sem guardar',
+    save: 'Guardar e sair',
+    undo: 'Desfazer',
+    barHint: 'Guarde antes de sair desta página. Trocar de separador mantém as alterações.',
+  },
   units: {
     b: 'B',
     kb: 'KB',
@@ -543,6 +552,12 @@ export const ptPT: Messages = {
     },
   },
   mods: {
+    check: {
+      button: 'Procurar mods novos',
+      wait: 'Procurar de novo em {s} s',
+      hint: 'Lê as subscrições da conta do servidor no mod.io e transfere os mods novos: o servidor arranca para os transferir (ou reinicia, depois de confirmar).',
+      none: 'Sem mods novos: todos os mods subscritos já estão transferidos.',
+    },
     title: 'Mods (mod.io)',
     subtitle: 'O servidor transfere os mods subscritos pela sua conta do mod.io.',
     session: {
@@ -600,7 +615,6 @@ export const ptPT: Messages = {
     },
     list: {
       title: 'Mods',
-      refresh: 'Ler subscrições do mod.io',
       refreshed: 'Atualizado a {date}',
       empty: 'Ainda não há mods. Subscreva mods no mod.io com a conta do servidor.',
       name: 'Mod',

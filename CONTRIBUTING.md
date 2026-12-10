@@ -20,9 +20,9 @@ Thanks for helping! Bug reports, ideas, translations and pull requests are welco
   in the front-end locales.
 - **External links** are opened by key (`links` in `adapters/desktop/system_api.go`). Network access is limited
   to the hosts in `adapters/netx` (HTTPS only).
-- **All user-facing text** must exist in the 5 locales (`npm test` checks the keys).
-- **Docs are in English** ([ADR-035](docs/DECISIONS.md)). `README.md` and `docs/GUIDE.md` also exist in pt-PT, es-ES, ru
-  and uk: when you change the English file, update the translations with the same sections and images, or open an
+- **All user-facing text** must exist in the 6 locales (`npm test` checks the keys).
+- **Docs are in English** ([ADR-035](docs/DECISIONS.md)). `README.md` and `docs/GUIDE.md` also exist in pt-PT, es-ES,
+  fr-FR, ru and uk: when you change the English file, update the translations with the same sections and images, or open an
   issue asking for help (`npm test` checks the structure). Screenshots live in `docs/images/` and must not show real
   IP addresses, server names, players or secrets.
 - **User-visible changes** go into `CHANGELOG.md`. Architecture decisions go into `docs/DECISIONS.md`.

@@ -3,6 +3,29 @@
 All notable changes to Sandstorm Server Assist. Versions follow `MAJOR.MINOR.PATCH`. The GitHub release notes of
 each version come from its section here (`npm run release:publish`).
 
+## [Unreleased]
+
+### Added
+
+- **French:** the app, the installer, the README and the user guide are now also in French. On a Windows in French
+  the app opens in French; any language can be chosen in Settings.
+- **Check for new mods:** a button on the Mods page reads the server account's subscriptions on mod.io and downloads
+  the new mods right away (the server starts, or restarts after you confirm). Before, new subscriptions were only
+  noticed when the server started. It can check once every 30 seconds.
+
+### Security
+
+- **Mod buttons cannot be repeated without limit.** The app asks mod.io for the subscriptions at most once every 30
+  seconds, and "download new mods" only acts when there is a new mod, never while the server is starting or
+  stopping, and at most once every 2 minutes. These limits are in the app's core, not only on the screen.
+
+### Fixed
+
+- **Server changes lost without a warning.** The Save button stayed at the top of the Server page, so after
+  scrolling it was out of view, and leaving the page threw away what was not saved. Now a bar at the bottom of the
+  page keeps **Save** and **Undo** in view while something is not saved, and leaving the page, choosing another
+  server or closing the app asks first: keep editing, leave without saving, or save and leave.
+
 ## [0.3.5] - 2026-12-09
 
 ### Fixed

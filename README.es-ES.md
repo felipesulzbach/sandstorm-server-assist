@@ -1,6 +1,6 @@
 # Sandstorm Server Assist
 
-[English](README.md) · [Português](README.pt-PT.md) · **Español** · [Русский](README.ru.md) · [Українська](README.uk.md)
+[English](README.md) · [Português](README.pt-PT.md) · **Español** · [Français](README.fr-FR.md) · [Русский](README.ru.md) · [Українська](README.uk.md)
 
 [![Última versión](https://img.shields.io/github/v/release/felipesulzbach/sandstorm-server-assist)](https://github.com/felipesulzbach/sandstorm-server-assist/releases/latest)
 [![Licencia: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
@@ -49,7 +49,7 @@ pulsa **Más información** › **Ejecutar de todas formas**. Cada versión mues
 - **Secretos protegidos y copia de seguridad portátil:** Windows cifra los secretos (DPAPI); un único archivo con
   contraseña lleva todo a otro PC.
 - **Comentarios:** informa de un problema o sugiere una idea desde la app, con el registro y una captura opcional.
-- **5 idiomas y 5 temas:** English, Português, Español, Русский, Українська.
+- **6 idiomas y 5 temas:** English, Português, Español, Français, Русский, Українська.
 
 ## Inicio rápido
 
@@ -98,7 +98,7 @@ envían ids y opciones. La documentación técnica está en inglés: [arquitectu
 
 ## Traducciones
 
-La app y esta documentación están en 5 idiomas. Los textos de las pantallas están en
+La app y esta documentación están en 6 idiomas. Los textos de las pantallas están en
 `desktop/frontend/src/i18n/locales/` (`en-US.ts` es la referencia). Las traducciones del README y de la guía siguen
 los archivos en inglés; si hay diferencias, vale la versión en inglés. Se agradece ayuda con las traducciones.
 

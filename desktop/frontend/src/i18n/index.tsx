@@ -7,11 +7,13 @@ import { ptPT } from './locales/pt-PT';
 import { esES } from './locales/es-ES';
 import { ru } from './locales/ru';
 import { uk } from './locales/uk';
+import { frFR } from './locales/fr-FR';
 
 export const LANGUAGES = [
   { id: 'en-US', label: 'English (US)' },
   { id: 'pt-PT', label: 'Português (Portugal)' },
   { id: 'es-ES', label: 'Español (España)' },
+  { id: 'fr-FR', label: 'Français (France)' },
   { id: 'ru', label: 'Русский' },
   { id: 'uk', label: 'Українська' },
 ] as const;
@@ -22,6 +24,7 @@ export const MESSAGES: Record<Lang, Messages> = {
   'en-US': enUS,
   'pt-PT': ptPT,
   'es-ES': esES,
+  'fr-FR': frFR,
   ru,
   uk,
 };
@@ -57,11 +60,12 @@ export function translateList(lang: Lang, key: string, params?: Params): string[
   return Array.isArray(v) ? v.map((s) => format(String(s), params)) : [];
 }
 
-/** Idioma inicial: o do Windows, se for um dos cinco (pt-BR cai em pt-PT, es-* em es-ES). */
+/** Idioma inicial: o do Windows, se for um dos seis (pt-BR cai em pt-PT, es-* em es-ES, fr-* em fr-FR). */
 export function detectLang(navLang: string | undefined): Lang {
   const l = (navLang ?? '').toLowerCase();
   if (l.startsWith('pt')) return 'pt-PT';
   if (l.startsWith('es')) return 'es-ES';
+  if (l.startsWith('fr')) return 'fr-FR';
   if (l.startsWith('ru')) return 'ru';
   if (l.startsWith('uk')) return 'uk';
   return 'en-US';

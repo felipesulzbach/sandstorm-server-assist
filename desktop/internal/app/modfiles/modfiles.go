@@ -8,8 +8,10 @@ package modfiles
 import (
 	"strconv"
 	"sync"
+	"time"
 
 	"sandstorm-server-assist/desktop/internal/domain/problems"
+	"sandstorm-server-assist/desktop/internal/domain/throttle"
 )
 
 // Deps são as partes do sistema que o serviço usa (dublês nos testes).
@@ -26,17 +28,23 @@ type Deps struct {
 	RemoveAll func() error
 	Logout    func() error
 	Log       func(text, level string)
+	// Pending conta os mods inscritos que ainda não estão no disco; Transitioning diz se o servidor está iniciando
+	// ou parando (ADR-053). Now é o relógio. Podem ser nil.
+	Pending       func() int
+	Transitioning func() bool
+	Now           func() time.Time
 }
 
 // Service faz um pedido por vez.
 type Service struct {
-	d    Deps
-	mu   sync.Mutex
-	busy bool
+	d        Deps
+	mu       sync.Mutex
+	busy     bool
+	download throttle.Gate
 }
 
 // New cria o serviço.
-func New(d Deps) *Service { return &Service{d: d} }
+func New(d Deps) *Service { return &Service{d: d, download: throttle.Gate{Every: DownloadEvery}} }
 
 // Delete apaga o mod. redownload=true inicia o servidor logo depois, e ele baixa o mod de novo (se o mod continua
 // inscrito). Com o servidor rodando, só "apagar e baixar de novo" é aceito: o servidor para, o mod é apagado e o
@@ -78,26 +86,55 @@ func (s *Service) Delete(id int, redownload bool) error {
 	return nil
 }
 
+// DownloadEvery é o intervalo mínimo entre dois "baixar mods novos" (ADR-053): cada um inicia ou reinicia o
+// servidor, e repetir em sequência derrubaria a partida várias vezes.
+const DownloadEvery = 2 * time.Minute
+
 // DownloadNew baixa os mods inscritos que ainda não estão no disco (ADR-038). Quem baixa é o mod.io do servidor, e
 // só ao iniciar: com o servidor parado, ele inicia; rodando, ele reinicia (o mod novo não entra numa partida em
 // andamento). Depois do download o runner reinicia uma vez sozinho para montar todos os mods (ADR-017).
-func (s *Service) DownloadNew() error {
+//
+// Proteções (ADR-053), aqui e não só na tela: sem mod novo, não faz nada (started=false); com o servidor iniciando
+// ou parando, ou menos de DownloadEvery depois do último, recusa com Busy.
+func (s *Service) DownloadNew() (started bool, err error) {
 	if !s.lock() {
-		return problems.New(problems.Busy, "")
+		return false, problems.New(problems.Busy, "")
 	}
 	defer s.unlock()
 	if s.d.Busy != nil && s.d.Busy() {
-		return problems.New(problems.Busy, "")
+		return false, problems.New(problems.Busy, "")
 	}
+	if s.d.Pending != nil && s.d.Pending() == 0 {
+		s.d.Log("No new mods to download: every subscribed mod is already on disk", "info")
+		return false, nil
+	}
+	if s.d.Transitioning != nil && s.d.Transitioning() {
+		return false, problems.New(problems.Busy, "")
+	}
+	if ok, _ := s.download.Begin(s.now()); !ok {
+		s.d.Log("Download of new mods refused: the last one was less than 2 minutes ago", "warn")
+		return false, problems.New(problems.Busy, "")
+	}
+	defer s.download.End()
 	if s.d.Running() {
 		s.d.Log("Restarting the server to download the new mods", "info")
 		if err := s.d.StopAndWait(); err != nil {
-			return err
+			return false, err
 		}
 	} else {
 		s.d.Log("Starting the server to download the new mods", "info")
 	}
-	return s.d.Start()
+	if err := s.d.Start(); err != nil {
+		return false, err
+	}
+	return true, nil
+}
+
+func (s *Service) now() time.Time {
+	if s.d.Now != nil {
+		return s.d.Now()
+	}
+	return time.Now()
 }
 
 // Clear apaga, para começar do zero (ADR-047), os mods baixados (mods) e a autorização do servidor no mod.io

@@ -56,7 +56,9 @@ function goNetcheckKeys(): { items: string[]; verdicts: string[] } {
 /** Todas as folhas (caminho com pontos) de um objeto de mensagens. */
 function leaves(o: unknown, prefix = ''): string[] {
   if (typeof o === 'string' || Array.isArray(o)) return [prefix];
-  return Object.entries(o as Record<string, unknown>).flatMap(([k, v]) => leaves(v, prefix ? `${prefix}.${k}` : k));
+  return Object.entries(o as Record<string, unknown>).flatMap(([k, v]) =>
+    leaves(v, prefix ? `${prefix}.${k}` : k),
+  );
 }
 
 describe('i18n', () => {
@@ -67,7 +69,9 @@ describe('i18n', () => {
       for (const part of ['title', 'what', 'cause']) {
         expect(typeof lookup(enUS, `problems.${code}.${part}`), `${code}.${part}`).toBe('string');
       }
-      expect(Array.isArray(lookup(enUS, `problems.${code}.solution`)), `${code}.solution`).toBe(true);
+      expect(Array.isArray(lookup(enUS, `problems.${code}.solution`)), `${code}.solution`).toBe(
+        true,
+      );
     }
   });
 
@@ -105,6 +109,7 @@ describe('i18n', () => {
   it('detects the Windows language', () => {
     expect(detectLang('pt-BR')).toBe('pt-PT');
     expect(detectLang('es-MX')).toBe('es-ES');
+    expect(detectLang('fr-CA')).toBe('fr-FR');
     expect(detectLang('uk-UA')).toBe('uk');
     expect(detectLang('ru')).toBe('ru');
     expect(detectLang('de-DE')).toBe('en-US');

@@ -1,6 +1,6 @@
 # Sandstorm Server Assist
 
-[English](README.md) · [Português](README.pt-PT.md) · [Español](README.es-ES.md) · [Русский](README.ru.md) · **Українська**
+[English](README.md) · [Português](README.pt-PT.md) · [Español](README.es-ES.md) · [Français](README.fr-FR.md) · [Русский](README.ru.md) · **Українська**
 
 [![Остання версія](https://img.shields.io/github/v/release/felipesulzbach/sandstorm-server-assist)](https://github.com/felipesulzbach/sandstorm-server-assist/releases/latest)
 [![Ліцензія: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
@@ -49,7 +49,7 @@ Insurgency: Sandstorm з модами mod.io** без ручного редаг�
   на інший ПК.
 - **Зворотний зв'язок:** повідомте про проблему або запропонуйте ідею просто із застосунку, з журналом і знімком
   екрана за бажанням.
-- **5 мов і 5 тем:** English, Português, Español, Русский, Українська.
+- **6 мов і 5 тем:** English, Português, Español, Français, Русский, Українська.
 
 ## Швидкий старт
 
@@ -97,7 +97,7 @@ Wails 2 (Go, Clean/Hexagonal) + React 19 + Vite. Правила містятьс
 
 ## Переклади
 
-Застосунок і ця документація доступні 5 мовами. Тексти екранів — у `desktop/frontend/src/i18n/locales/`
+Застосунок і ця документація доступні 6 мовами. Тексти екранів — у `desktop/frontend/src/i18n/locales/`
 (`en-US.ts` — еталон). Переклади README та посібника відповідають англійським файлам; якщо є розбіжності, правильна
 англійська версія. Допомога з перекладами вітається.
 

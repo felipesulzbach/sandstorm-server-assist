@@ -26,10 +26,10 @@ at the root) stay out of git: they are the source of the mod.io rules the app ap
 - **External links** only by key (`links` in `adapters/desktop/system_api.go`). Internet only to the fixed hosts of
   `adapters/netx`.
 - **Wails:** after changing exposed methods in `internal/adapters/desktop`, run `npm run gen:bindings`.
-- **Screen texts in 5 languages** (ADR-009): en-US is the reference (`desktop/frontend/src/i18n/locales/en-US.ts`);
-  pt-PT, es-ES, ru and uk with the same keys (`npm test` checks). Go has no user-facing text: it returns codes
+- **Screen texts in 6 languages** (ADR-009, ADR-051): en-US is the reference (`desktop/frontend/src/i18n/locales/en-US.ts`);
+  pt-PT, es-ES, fr-FR, ru and uk with the same keys (`npm test` checks). Go has no user-facing text: it returns codes
   (`problems.*`) and keys (`validation.*`). Plain language.
-- **Docs in English** (ADR-035). The README and `docs/GUIDE.md` also exist in pt-PT, es-ES, ru and uk
+- **Docs in English** (ADR-035). The README and `docs/GUIDE.md` also exist in pt-PT, es-ES, fr-FR, ru and uk
   (`README.<lang>.md`, `docs/<lang>/GUIDE.md`): when the English one changes, update the translations with the same
   sections and images (`npm test` checks the structure).
 - **Public project** (ADR-008, ADR-012): Apache 2.0; no keys, tokens, IP addresses or e-mail addresses in code, tests

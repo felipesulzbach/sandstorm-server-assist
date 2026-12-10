@@ -56,6 +56,15 @@ export const enUS = {
     unsaved: 'Unsaved changes',
     appliesNextStart: 'Changes apply the next time the server starts.',
   },
+  unsaved: {
+    title: 'Unsaved changes',
+    text: 'You changed settings on the Server page and did not save them. If you leave now, the changes are lost.',
+    stay: 'Keep editing',
+    discard: 'Leave without saving',
+    save: 'Save and leave',
+    undo: 'Undo',
+    barHint: 'Save before leaving this page. Switching tabs keeps the changes.',
+  },
   units: {
     b: 'B',
     kb: 'KB',
@@ -537,6 +546,12 @@ export const enUS = {
     },
   },
   mods: {
+    check: {
+      button: 'Check for new mods',
+      wait: 'Check again in {s} s',
+      hint: "Reads the server account's subscriptions on mod.io and downloads the new mods: the server starts to download them (or restarts, after you confirm).",
+      none: 'No new mods: every subscribed mod is already downloaded.',
+    },
     title: 'Mods (mod.io)',
     subtitle: 'The server downloads the mods its mod.io account is subscribed to.',
     session: {
@@ -594,7 +609,6 @@ export const enUS = {
     },
     list: {
       title: 'Mods',
-      refresh: 'Read subscriptions from mod.io',
       refreshed: 'Updated {date}',
       empty: 'No mods yet. Subscribe to mods on mod.io with the server account.',
       name: 'Mod',

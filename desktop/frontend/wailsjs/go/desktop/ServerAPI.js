@@ -26,6 +26,10 @@ export function CheckMods() {
   return window['go']['desktop']['ServerAPI']['CheckMods']();
 }
 
+export function CheckNewMods() {
+  return window['go']['desktop']['ServerAPI']['CheckNewMods']();
+}
+
 export function CheckPorts() {
   return window['go']['desktop']['ServerAPI']['CheckPorts']();
 }

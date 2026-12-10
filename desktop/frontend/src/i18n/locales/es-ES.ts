@@ -57,6 +57,15 @@ export const esES: Messages = {
     unsaved: 'Cambios sin guardar',
     appliesNextStart: 'Los cambios se aplican la próxima vez que se inicie el servidor.',
   },
+  unsaved: {
+    title: 'Cambios sin guardar',
+    text: 'Has cambiado ajustes en la página Servidor y no los has guardado. Si sales ahora, los cambios se pierden.',
+    stay: 'Seguir editando',
+    discard: 'Salir sin guardar',
+    save: 'Guardar y salir',
+    undo: 'Deshacer',
+    barHint: 'Guarda antes de salir de esta página. Cambiar de pestaña mantiene los cambios.',
+  },
   units: {
     b: 'B',
     kb: 'KB',
@@ -547,6 +556,12 @@ export const esES: Messages = {
     },
   },
   mods: {
+    check: {
+      button: 'Buscar mods nuevos',
+      wait: 'Buscar de nuevo en {s} s',
+      hint: 'Lee las suscripciones de la cuenta del servidor en mod.io y descarga los mods nuevos: el servidor arranca para descargarlos (o se reinicia, tras confirmar).',
+      none: 'No hay mods nuevos: todos los mods suscritos ya están descargados.',
+    },
     title: 'Mods (mod.io)',
     subtitle: 'El servidor descarga los mods a los que está suscrita su cuenta de mod.io.',
     session: {
@@ -604,7 +619,6 @@ export const esES: Messages = {
     },
     list: {
       title: 'Mods',
-      refresh: 'Leer suscripciones de mod.io',
       refreshed: 'Actualizado el {date}',
       empty: 'Aún no hay mods. Suscríbete a mods en mod.io con la cuenta del servidor.',
       name: 'Mod',

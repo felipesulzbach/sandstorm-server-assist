@@ -630,6 +630,8 @@ export namespace desktop {
 	    mods: ModRow[];
 	    // Go type: time
 	    subscribedAt: any;
+	    // Go type: time
+	    nextCheck: any;
 	
 	    static createFrom(source: any = {}) {
 	        return new ModsView(source);
@@ -644,6 +646,41 @@ export namespace desktop {
 	        this.root = source["root"];
 	        this.mods = this.convertValues(source["mods"], ModRow);
 	        this.subscribedAt = this.convertValues(source["subscribedAt"], null);
+	        this.nextCheck = this.convertValues(source["nextCheck"], null);
+	    }
+	
+		convertValues(a: any, classs: any, asMap: boolean = false): any {
+		    if (!a) {
+		        return a;
+		    }
+		    if (a.slice && a.map) {
+		        return (a as any[]).map(elem => this.convertValues(elem, classs));
+		    } else if ("object" === typeof a) {
+		        if (asMap) {
+		            for (const key of Object.keys(a)) {
+		                a[key] = new classs(a[key]);
+		            }
+		            return a;
+		        }
+		        return new classs(a);
+		    }
+		    return a;
+		}
+	}
+	export class NewModsCheck {
+	    view: ModsView;
+	    fresh: boolean;
+	    new: string[];
+	
+	    static createFrom(source: any = {}) {
+	        return new NewModsCheck(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.view = this.convertValues(source["view"], ModsView);
+	        this.fresh = source["fresh"];
+	        this.new = source["new"];
 	    }
 	
 		convertValues(a: any, classs: any, asMap: boolean = false): any {

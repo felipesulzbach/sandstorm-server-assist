@@ -1,6 +1,6 @@
 # User guide
 
-**English** · [Português](pt-PT/GUIDE.md) · [Español](es-ES/GUIDE.md) · [Русский](ru/GUIDE.md) · [Українська](uk/GUIDE.md)
+**English** · [Português](pt-PT/GUIDE.md) · [Español](es-ES/GUIDE.md) · [Français](fr-FR/GUIDE.md) · [Русский](ru/GUIDE.md) · [Українська](uk/GUIDE.md)
 
 This guide takes you from zero to a running Insurgency: Sandstorm server with mods. Every screen of the app also has
 short hints and "How to get it?" guides.
@@ -72,7 +72,9 @@ In **Game rules**, each rule shows its name and, in brackets, its key in Game.in
 `AIDifficulty`); the search box finds a rule by either. The mutator list also has a search box. In the rotation,
 each map starts collapsed: click its name to see its game modes, or **Expand all**.
 
-Click **Save** after changing a tab.
+Click **Save** after changing a tab. Switching tabs keeps your changes. While something is not saved, a bar
+at the bottom of the page keeps **Save** and **Undo** in view, and leaving the page, choosing another server or
+closing the app asks first: **Keep editing**, **Leave without saving** or **Save and leave**.
 
 ## 4. Add mods
 
@@ -88,6 +90,9 @@ The server downloads the mods its mod.io account is subscribed to.
    each mod and its download when the server starts.
    Mods not downloaded yet show above the list: **Download now** starts the server (or restarts it, after asking)
    so it downloads them.
+   Subscribed to more mods later? Click **Check for new mods**: the app reads the subscriptions again and the
+   new mods download right away (the server starts, or restarts after you confirm). It can check once every 30
+   seconds.
 
 To start on a mod map, choose it in **Server › Maps** (**Mod map name** and **Mod map scenario**).
 

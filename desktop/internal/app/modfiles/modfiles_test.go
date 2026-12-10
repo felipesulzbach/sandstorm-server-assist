@@ -4,6 +4,7 @@ import (
 	"errors"
 	"reflect"
 	"testing"
+	"time"
 
 	"sandstorm-server-assist/desktop/internal/domain/problems"
 )
@@ -100,22 +101,59 @@ func TestDeleteRefusals(t *testing.T) {
 // Mods inscritos e ainda não baixados: o servidor baixa ao iniciar (parado: inicia; rodando: reinicia).
 func TestDownloadNew(t *testing.T) {
 	r := &rig{}
-	if err := r.service().DownloadNew(); err != nil {
-		t.Fatal(err)
+	if started, err := r.service().DownloadNew(); err != nil || !started {
+		t.Fatal(started, err)
 	}
 	if !reflect.DeepEqual(r.calls, []string{"start"}) {
 		t.Fatalf("parado: %v", r.calls)
 	}
 	r = &rig{running: true}
-	if err := r.service().DownloadNew(); err != nil {
+	if _, err := r.service().DownloadNew(); err != nil {
 		t.Fatal(err)
 	}
 	if !reflect.DeepEqual(r.calls, []string{"stop", "start"}) {
 		t.Fatalf("rodando: %v", r.calls)
 	}
 	r = &rig{busy: true}
-	if err := r.service().DownloadNew(); code(err) != problems.Busy || r.calls != nil {
+	if _, err := r.service().DownloadNew(); code(err) != problems.Busy || r.calls != nil {
 		t.Fatalf("instalação em andamento: %v %v", err, r.calls)
+	}
+}
+
+// ADR-053: clicar sem parar (ou chamar o método do JavaScript) não reinicia o servidor em sequência.
+func TestDownloadNewProtections(t *testing.T) {
+	now := time.Date(2026, 12, 9, 12, 0, 0, 0, time.UTC)
+	pending, moving := 2, false
+	r := &rig{running: true}
+	d := r.service().d
+	d.Pending = func() int { return pending }
+	d.Transitioning = func() bool { return moving }
+	d.Now = func() time.Time { return now }
+	s := New(d)
+
+	if started, err := s.DownloadNew(); err != nil || !started {
+		t.Fatal(started, err)
+	}
+	r.calls = nil
+	// Logo depois: recusado, sem parar o servidor.
+	now = now.Add(30 * time.Second)
+	if _, err := s.DownloadNew(); code(err) != problems.Busy || r.calls != nil {
+		t.Fatalf("30 s depois: %v %v", err, r.calls)
+	}
+	// Passado o intervalo, mas o servidor ainda iniciando: recusado.
+	now = now.Add(DownloadEvery)
+	moving = true
+	if _, err := s.DownloadNew(); code(err) != problems.Busy || r.calls != nil {
+		t.Fatalf("iniciando: %v %v", err, r.calls)
+	}
+	// Nada novo para baixar: não mexe no servidor.
+	moving, pending = false, 0
+	if started, err := s.DownloadNew(); err != nil || started || r.calls != nil {
+		t.Fatalf("sem mod novo: %v %v %v", started, err, r.calls)
+	}
+	pending = 1
+	if started, err := s.DownloadNew(); err != nil || !started {
+		t.Fatalf("depois do intervalo: %v %v", started, err)
 	}
 }
 

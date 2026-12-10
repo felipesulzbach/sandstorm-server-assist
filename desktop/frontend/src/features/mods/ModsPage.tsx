@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Download, KeyRound, Mail, RefreshCw, Search, ShieldCheck, Trash2 } from 'lucide-react';
 import { useI18n } from '../../i18n';
 import {
   backend,
   type ModRow,
   type ModsView,
+  type NewModsCheck,
   type SecretKey,
   type Status,
 } from '../../shared/backend';
@@ -30,6 +31,9 @@ export function ModsPage({ status }: { status: Status | null }) {
   const [secrets, setSecrets] = useState<Record<SecretKey, boolean> | null>(null);
   const [code, setCode] = useState('');
   const [note, setNote] = useState<string | null>(null);
+  // "Procurar mods novos" achou mods para baixar: pede a PendingMods que baixe (ou confirme o reinício).
+  const [downloadAsk, setDownloadAsk] = useState(0);
+  const [noneNew, setNoneNew] = useState(false);
 
   const load = useCallback(() => {
     backend
@@ -188,21 +192,22 @@ export function ModsPage({ status }: { status: Status | null }) {
                 {t('mods.list.refreshed', { date: date(view.subscribedAt as unknown as string) })}
               </span>
             )}
-            <button
-              type="button"
-              className="btn btn--small"
+            <CheckNewMods
+              next={view?.nextCheck as unknown as string | undefined}
               disabled={action.busy || !session?.valid}
-              onClick={async () => {
-                const v = await action.run(backend.refreshSubscriptions);
-                if (v) setView(v);
+              run={action.run}
+              onChecked={(c) => {
+                setView(c.view);
+                if (c.new.length > 0) {
+                  setNoneNew(false);
+                  setDownloadAsk((n) => n + 1);
+                } else setNoneNew(true);
               }}
-            >
-              <RefreshCw size={14} aria-hidden />
-              {t('mods.list.refresh')}
-            </button>
+            />
           </div>
         </div>
-        <PendingMods mods={view?.mods ?? []} running={running} />
+        {noneNew && <p className="banner banner--ok">{t('mods.check.none')}</p>}
+        <PendingMods mods={view?.mods ?? []} running={running} ask={downloadAsk} />
         {!view?.mods?.length ? (
           <p className="muted">{t('mods.list.empty')}</p>
         ) : (
@@ -242,27 +247,91 @@ export function ModsPage({ status }: { status: Status | null }) {
 }
 
 /**
+ * "Procurar mods novos" (ADR-053): lê as inscrições do mod.io e, se há mods novos, pede o download. O Go aceita no
+ * máximo uma consulta a cada 30 s; o botão fica desligado até lá, com a contagem.
+ */
+export function CheckNewMods({
+  next,
+  disabled,
+  run,
+  onChecked,
+}: {
+  next?: string;
+  disabled: boolean;
+  run: ReturnType<typeof useAction>['run'];
+  onChecked: (c: NewModsCheck) => void;
+}) {
+  const { t } = useI18n();
+  const [now, setNow] = useState(() => Date.now());
+  const nextAt = next ? Date.parse(next) : 0;
+  const wait = nextAt > now ? Math.ceil((nextAt - now) / 1000) : 0;
+  useEffect(() => {
+    if (!wait) return;
+    const id = window.setTimeout(() => setNow(Date.now()), 1000);
+    return () => window.clearTimeout(id);
+  }, [wait, now]);
+
+  return (
+    <button
+      type="button"
+      className="btn btn--primary btn--small"
+      disabled={disabled || wait > 0}
+      title={t('mods.check.hint')}
+      onClick={async () => {
+        const c = await run(backend.checkNewMods);
+        setNow(Date.now());
+        if (c) onChecked(c);
+      }}
+    >
+      <RefreshCw size={14} aria-hidden />
+      {wait > 0 ? t('mods.check.wait', { s: wait }) : t('mods.check.button')}
+    </button>
+  );
+}
+
+/**
  * Mods inscritos que ainda não estão no disco (ADR-038). Quem baixa é o mod.io do servidor, e só ao iniciar:
  * "Transferir agora" inicia o servidor, ou reinicia se ele está ligado (com confirmação: a partida acaba e os
- * jogadores saem por um momento). O andamento aparece na lista, em cada mod.
+ * jogadores saem por um momento). O andamento aparece na lista, em cada mod. `ask` muda quando "Procurar mods
+ * novos" achou mods: baixa na hora (servidor parado) ou pergunta antes de reiniciar.
  */
-export function PendingMods({ mods, running }: { mods: ModRow[]; running: boolean }) {
+export function PendingMods({
+  mods,
+  running,
+  ask = 0,
+}: {
+  mods: ModRow[];
+  running: boolean;
+  ask?: number;
+}) {
   const { t } = useI18n();
   const logs = useLogs();
   const action = useAction();
   const [confirming, setConfirming] = useState(false);
   const [started, setStarted] = useState(false);
+  const [nothing, setNothing] = useState(false);
   const pending = mods.filter((m) => m.subscribed && !m.installed && !m.live);
 
-  const download = async () => {
-    const ok = await action.run(async () => {
-      await backend.downloadNewMods();
-      return true;
-    });
+  const { run } = action;
+  const download = useCallback(async () => {
+    const r = await run(backend.downloadNewMods);
     setConfirming(false);
-    if (ok) setStarted(true);
-  };
+    if (r === true) setStarted(true);
+    else if (r === false) setNothing(true);
+  }, [run]);
 
+  // Cada pedido de "Procurar mods novos" é atendido uma vez só (running é lido no momento do pedido).
+  const handled = useRef(0);
+  useEffect(() => {
+    if (!ask || handled.current === ask) return;
+    handled.current = ask;
+    setStarted(false);
+    setNothing(false);
+    if (running) setConfirming(true);
+    else void download();
+  }, [ask, running, download]);
+
+  if (nothing && !started) return <p className="banner banner--ok">{t('mods.check.none')}</p>;
   if (pending.length === 0 && !started && !action.error) return null;
   return (
     <div className="pendingmods" role="status">
