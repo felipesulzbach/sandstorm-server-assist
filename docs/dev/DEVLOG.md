@@ -296,6 +296,10 @@ test` checks), picked by Windows for any `fr-*`; `config.Languages` in Go; `READ
   `app.subs`, read from mod.io at most every 30 s; `ServerAPI.CheckNewMods`; `modfiles.DownloadNew` returns
   `started` and refuses while the server is starting or stopping or within 2 minutes of the last one. The Mods page
   has **Check for new mods** (with a countdown) in place of "Read subscriptions from mod.io".
+- Checked in the dev app with the maintainer's real data, without starting the server: 5 checks in a row and 20 at
+  once reached mod.io only once; with nothing new, "download" left the server stopped.
+- French, the save bar and this button published on 2026-12-09 as `v0.3.6` on GitHub only (bridge skipped, as in
+  0.3.0 to 0.3.5); installer hash checked after download.
 
 ## Cautions for future sessions
 
