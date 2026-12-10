@@ -3,7 +3,7 @@
 All notable changes to Sandstorm Server Assist. Versions follow `MAJOR.MINOR.PATCH`. The GitHub release notes of
 each version come from its section here (`npm run release:publish`).
 
-## [Unreleased]
+## [0.3.6] - 2026-12-09
 
 ### Added
 
