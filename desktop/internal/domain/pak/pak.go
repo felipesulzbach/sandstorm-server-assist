@@ -4,7 +4,8 @@
 //
 // Formato (UE 4.26+): no fim do arquivo fica o rodapé com a marca 0x5A6F12E1, a versão, a posição e o tamanho do
 // índice principal. O índice principal aponta o "índice de pastas", um mapa pasta → arquivos. Um mutator de mod é
-// um arquivo <Plugin>/Content/Mutators/<Nome>.uasset, e <Nome> é o que vai em -mutators=.
+// um arquivo <Plugin>/Content/Mutators/<Nome>.uasset (alguns mods usam a pasta Mutator, no singular), e <Nome> é o
+// que vai em -mutators=.
 package pak
 
 import (
@@ -182,7 +183,7 @@ func Scan(dirIndex []byte) (Contents, error) {
 		if files < 0 || files > maxEntries {
 			return Contents{}, ErrFormat
 		}
-		isMut := strings.EqualFold(dir[strings.LastIndex(dir, "/")+1:], "Mutators")
+		isMut := isMutatorDir(dir[strings.LastIndex(dir, "/")+1:])
 		for i := 0; i < files && r.err == nil; i++ {
 			name := r.str()
 			r.i32() // posição do arquivo na lista
@@ -204,6 +205,11 @@ func Scan(dirIndex []byte) (Contents, error) {
 		return Contents{}, r.err
 	}
 	return c, nil
+}
+
+// isMutatorDir diz se uma pasta guarda mutators: "Mutators" ou "Mutator" (o MapVoteLabels usa o singular).
+func isMutatorDir(name string) bool {
+	return strings.EqualFold(name, "Mutators") || strings.EqualFold(name, "Mutator")
 }
 
 // Mutators lê o índice de pastas e devolve só os nomes dos mutators.

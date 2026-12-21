@@ -232,7 +232,7 @@ func ContentsOf(files []File) Contents {
 		switch {
 		case scenarioRe.MatchString(base):
 			add(&c.Scenarios, "s", base)
-		case strings.EqualFold(path.Base(strings.TrimSuffix(dir, "/")), "Mutators") && nameRe.MatchString(base):
+		case isMutatorDir(path.Base(strings.TrimSuffix(dir, "/"))) && nameRe.MatchString(base):
 			add(&c.Mutators, "u", base)
 		}
 	}

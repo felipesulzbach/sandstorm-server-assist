@@ -1508,8 +1508,20 @@ export const enUS = {
         hint: 'Score needed to earn one point',
       },
       soloWaves: {
-        label: 'Reinforcement waves',
-        hint: 'Uses the local play wave system',
+        label: 'Player reinforcement waves',
+        hint: 'Dead players come back in waves, without waiting for a capture',
+      },
+      soloWaveCount: {
+        label: 'Player starting waves',
+        hint: 'Waves at the start; needs player reinforcement waves on',
+      },
+      soloWaveIncrement: {
+        label: 'Waves per objective',
+        hint: 'Waves added for each objective taken',
+      },
+      soloReinforcementTime: {
+        label: 'Reinforcement wait (s)',
+        hint: 'Time before a wave brings the dead back',
       },
       voteTargetEnemies: {
         label: 'Vote can target enemies',

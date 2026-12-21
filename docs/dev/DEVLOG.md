@@ -301,6 +301,23 @@ test` checks), picked by Windows for any `fr-*`; `config.Languages` in Go; `READ
 - French, the save bar and this button published on 2026-12-09 as `v0.3.6` on GitHub only (bridge skipped, as in
   0.3.0 to 0.3.5); installer hash checked after download.
 
+## 2026-12-21 · Player reinforcement waves (ADR-054)
+
+- The maintainer asked for more player respawns in Checkpoint and found `SoloWaves`,
+  `SoloWaveIncrementOnObjectiveCapture` and `SoloReinforcementTime` in a search. The three names are in the server
+  executable (searched as UTF-16 strings); their defaults are not in the game's ini files we can read, so the rules
+  have none.
+- Added to the Checkpoint group with texts in 6 languages; **Reinforcement waves** renamed to **Player
+  reinforcement waves** with a plainer hint. Test: the four keys land in `INSCheckpointGameMode`.
+- Not checked live yet.
+- A player on the Steam guide said Map Vote Labels and Old Dogs don't show up as mutators even after the download,
+  and that the release link in the guide was broken. With the maintainer's OK, both mod files were downloaded to a
+  temporary folder to read the `.pak` index (then deleted): Map Vote Labels keeps `MapVoteLabels` and
+  `MapVoteLabels_Legacy` in `Content/Mutator/` (singular), which the scan skipped; OLD DOGS MOD (985065) already
+  showed `BP_odmed`, `BP_odmod`, `BP_odop` and `BP_odop1`. `pak.isMutatorDir` accepts both folder names. The link
+  itself works: the guide post had it right before `).`, and Steam made those characters part of the link.
+- Audits: Go 1.27.5 (GO-2026-7052, 7051, 7049, 7038) and Vite 8.4.5 (GHSA-p4f5-76q4-ffq7, dev server).
+
 ## Cautions for future sessions
 
 - The maintainer's real server folder has secrets in plain text (`Game.ini`, notes next to the `.bat`) and the mod.io

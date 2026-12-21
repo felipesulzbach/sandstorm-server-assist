@@ -1526,8 +1526,20 @@ export const esES: Messages = {
         hint: 'Puntuación para ganar un punto',
       },
       soloWaves: {
-        label: 'Oleadas de refuerzo',
-        hint: 'Usa el sistema de oleadas del juego local',
+        label: 'Oleadas de refuerzo de jugadores',
+        hint: 'Los muertos vuelven en oleadas, sin esperar una captura',
+      },
+      soloWaveCount: {
+        label: 'Oleadas iniciales de jugadores',
+        hint: 'Oleadas al inicio; requiere las oleadas de refuerzo activadas',
+      },
+      soloWaveIncrement: {
+        label: 'Oleadas por objetivo',
+        hint: 'Oleadas sumadas por cada objetivo tomado',
+      },
+      soloReinforcementTime: {
+        label: 'Espera del refuerzo (s)',
+        hint: 'Tiempo hasta que una oleada trae de vuelta a los muertos',
       },
       voteTargetEnemies: {
         label: 'Votar contra enemigos',

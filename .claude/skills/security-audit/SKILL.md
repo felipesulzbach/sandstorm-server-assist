@@ -70,6 +70,8 @@ GitHub, STUN, UPnP on the local network), backups and the feedback reports.
   `trust.VerifySigner`, never at the same time as an install (`installer.Service.steam` lock), with a 3 min limit and
   the output capped at 8 MB and not logged. New links by key only (Saber Interactive game page, Steam and Epic stores);
   the old `insurgency-sandstorm.com` domain now hosts an unrelated gambling site and must not be linked.
+- 2026-12-21: Go 1.27.5 for GO-2026-7052, GO-2026-7051, GO-2026-7049 (net/http) and GO-2026-7038 (encoding/json);
+  Vite 8.4.5 for GHSA-p4f5-76q4-ffq7 (dev server only, not in the app).
 - 2026-12-09: exposed methods that call the internet or restart the server from a button go through
   `domain/throttle.Gate` in Go (ADR-053): subscriptions from mod.io at most every 30 s, "download new mods" only with
   a new mod, never while the server starts or stops, and at most every 2 minutes. Disabling the button on the screen

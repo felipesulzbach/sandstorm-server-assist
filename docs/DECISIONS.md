@@ -760,3 +760,16 @@ one, the older one says so.
   - `modfiles.DownloadNew` returns `started`: with no new mod it does nothing (`false`); while the server is
     starting, waiting or stopping, or less than 2 minutes (`DownloadEvery`) after the last one, it refuses with
     `busy`. The limits live in Go, so the screen cannot skip them.
+
+## ADR-054 · Player reinforcement waves in Checkpoint
+
+- **Context:** in Checkpoint, dead players come back only when the team takes an objective. The maintainer asked
+  for more player respawns. The Rules tab already had **Reinforcement waves** (`bForceSoloWaves`), which turns on
+  the wave system of local play, but not the values that set how many waves there are and how long they take.
+- **Decision:** three more Checkpoint rules in `[/Script/Insurgency.INSCheckpointGameMode]`: `SoloWaves` (starting
+  waves, 0 to 100), `SoloWaveIncrementOnObjectiveCapture` (waves added per objective, 0 to 100) and
+  `SoloReinforcementTime` (seconds before a wave, 0 to 600). They are not in the Server Admin Guide: the names were
+  checked in the server executable, and community configs use them. The game's defaults are unknown, so the rules
+  have no default; empty leaves the game's own value. The texts now say plainly that the waves are for players.
+- **Consequences:** the waves only work with **Reinforcement waves** on; the hints say so. How the server behaves
+  with several players still has to be checked live.

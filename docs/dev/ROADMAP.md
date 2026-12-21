@@ -1,6 +1,6 @@
 # Roadmap
 
-> Living document, updated at each step. Last update: 2026-12-09 (0.3.6 published).
+> Living document, updated at each step. Last update: 2026-12-21 (player reinforcement waves, ADR-054).
 > See also: [Architecture](../ARCHITECTURE.md) · [Decisions](../DECISIONS.md) · [Dev log](DEVLOG.md) ·
 > [Releasing](../RELEASING.md)
 
@@ -276,6 +276,8 @@ Apps up to 0.1.10 only know the old download server. Plan:
   for administrator), daily restart, join/leave messages.
 - 0.2.0: run "Diagnose ports" with the server running, and send a test report from the Feedback page.
 - Screenshots for the README and the user guide (`docs/images/`).
+- Player reinforcement waves in Checkpoint (ADR-054): check live that dead players come back in waves and how
+  the three values behave.
 
 ## Ideas
 

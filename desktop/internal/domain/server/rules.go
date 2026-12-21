@@ -179,6 +179,11 @@ var Rules = []RuleDef{
 	b("supplyInstant", "supply", secMulti, "bAwardSupplyInstantly", "False"),
 	n("supplyGainFrequency", "supply", secMulti, "SupplyGainFrequency", 1, 100000, "150"),
 	b("soloWaves", "checkpoint", secCheck, "bForceSoloWaves", "True"),
+	// Vagas dos jogadores com bForceSoloWaves (ADR-054): nomes conferidos no executável do servidor; o guia não
+	// traz os padrões, então ficam vazios (o jogo usa o dele).
+	n("soloWaveCount", "checkpoint", secCheck, "SoloWaves", 0, 100, ""),
+	n("soloWaveIncrement", "checkpoint", secCheck, "SoloWaveIncrementOnObjectiveCapture", 0, 100, ""),
+	n("soloReinforcementTime", "checkpoint", secCheck, "SoloReinforcementTime", 0, 600, ""),
 	b("voteTargetEnemies", "votes", secVote, "bCanTargetEnemies", "False"),
 	b("voteRequiresMinimum", "votes", secVote, "bRequiresMinimumToStart", "True"),
 	n("voteIdleBan", "votes", secVote, "IdleVoteBanDuration", -1, 604800, "-1"),

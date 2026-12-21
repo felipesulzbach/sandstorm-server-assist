@@ -1537,8 +1537,20 @@ export const frFR: Messages = {
         hint: 'Score nécessaire pour gagner un point',
       },
       soloWaves: {
-        label: 'Vagues de renforts',
-        hint: 'Utilise le système de vagues du jeu local',
+        label: 'Vagues de renforts des joueurs',
+        hint: 'Les morts reviennent par vagues, sans attendre une capture',
+      },
+      soloWaveCount: {
+        label: 'Vagues de départ des joueurs',
+        hint: 'Vagues au début ; nécessite les vagues de renforts activées',
+      },
+      soloWaveIncrement: {
+        label: 'Vagues par objectif',
+        hint: 'Vagues ajoutées à chaque objectif pris',
+      },
+      soloReinforcementTime: {
+        label: 'Attente du renfort (s)',
+        hint: 'Temps avant qu’une vague ramène les morts',
       },
       voteTargetEnemies: {
         label: 'Le vote peut viser les ennemis',

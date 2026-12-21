@@ -1520,8 +1520,20 @@ export const ptPT: Messages = {
         hint: 'Pontuação para ganhar um ponto',
       },
       soloWaves: {
-        label: 'Vagas de reforço',
-        hint: 'Usa o sistema de vagas do jogo local',
+        label: 'Vagas de reforço dos jogadores',
+        hint: 'Os mortos voltam em vagas, sem esperar uma captura',
+      },
+      soloWaveCount: {
+        label: 'Vagas iniciais dos jogadores',
+        hint: 'Vagas no início; precisa das vagas de reforço ligadas',
+      },
+      soloWaveIncrement: {
+        label: 'Vagas por objetivo',
+        hint: 'Vagas somadas a cada objetivo tomado',
+      },
+      soloReinforcementTime: {
+        label: 'Espera do reforço (s)',
+        hint: 'Tempo até uma vaga trazer os mortos de volta',
       },
       voteTargetEnemies: {
         label: 'Votar contra inimigos',

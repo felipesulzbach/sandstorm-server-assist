@@ -182,3 +182,21 @@ func TestUnlimitedMaximumSupply(t *testing.T) {
 		t.Fatalf("lido de volta: %v\n%s", got, game)
 	}
 }
+
+// Vagas de reforço dos jogadores no Checkpoint (ADR-054): as quatro chaves vão para INSCheckpointGameMode.
+func TestPlayerReinforcementWaves(t *testing.T) {
+	rules := map[string]string{"soloWaves": "True", "soloWaveCount": "10", "soloWaveIncrement": "3",
+		"soloReinforcementTime": "20"}
+	g, _ := ApplyRules("", "", rules)
+	sec := "/Script/Insurgency.INSCheckpointGameMode"
+	want := map[string]string{"bForceSoloWaves": "True", "SoloWaves": "10",
+		"SoloWaveIncrementOnObjectiveCapture": "3", "SoloReinforcementTime": "20"}
+	for k, v := range want {
+		if got, _ := ini.Get(g, sec, k); got != v {
+			t.Fatalf("%s=%q: %s", k, got, g)
+		}
+	}
+	if _, err := NormalizeRule("soloReinforcementTime", "601"); err == nil {
+		t.Fatal("wait above 600 s accepted")
+	}
+}

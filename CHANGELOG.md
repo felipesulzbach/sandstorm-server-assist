@@ -3,6 +3,25 @@
 All notable changes to Sandstorm Server Assist. Versions follow `MAJOR.MINOR.PATCH`. The GitHub release notes of
 each version come from its section here (`npm run release:publish`).
 
+## [0.3.7] - 2026-12-21
+
+### Added
+
+- **More respawns for players in Checkpoint:** Server › Game rules › Checkpoint now has the starting waves, the
+  waves added per objective and the wait before a wave. With **Player reinforcement waves** on, dead players come
+  back in waves instead of waiting for the team to take an objective.
+
+### Fixed
+
+- **Mutators missing from mods that keep them in a "Mutator" folder.** Mods such as Map Vote Labels put the mutator
+  in a folder named `Mutator` instead of `Mutators`, so the app did not list it even after the download. Now both
+  are read.
+
+### Security
+
+- Built with Go 1.27.5 (security fixes in `net/http` and `encoding/json`). The Vite development tool was updated
+  (a fix for its development server, which is not part of the app).
+
 ## [0.3.6] - 2026-12-09
 
 ### Added

@@ -84,6 +84,11 @@ func TestMutators(t *testing.T) {
 	if got := scan(t, fakePak(map[string][]string{"Content/Maps/": {"Town.umap"}})); len(got) != 0 {
 		t.Fatalf("map mod: %v", got)
 	}
+	// Pasta no singular, como no MapVoteLabels.
+	got = scan(t, fakePak(map[string][]string{"Content/Mutator/": {"MapVoteLabels.uasset", "MapVoteLabels.uexp"}}))
+	if len(got) != 1 || got[0] != "MapVoteLabels" {
+		t.Fatalf("singular folder: %v", got)
+	}
 }
 
 func TestBadInput(t *testing.T) {
