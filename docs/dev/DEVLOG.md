@@ -317,6 +317,8 @@ test` checks), picked by Windows for any `fr-*`; `config.Languages` in Go; `READ
   showed `BP_odmed`, `BP_odmod`, `BP_odop` and `BP_odop1`. `pak.isMutatorDir` accepts both folder names. The link
   itself works: the guide post had it right before `).`, and Steam made those characters part of the link.
 - Audits: Go 1.27.5 (GO-2026-7052, 7051, 7049, 7038) and Vite 8.4.5 (GHSA-p4f5-76q4-ffq7, dev server).
+- Published on 2026-12-21 as `v0.3.7` on GitHub only (bridge skipped, as in 0.3.0 to 0.3.6); installer hash checked
+  after download.
 
 ## Cautions for future sessions
 
